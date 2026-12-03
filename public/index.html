@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <title>Herramientas de ingeniería</title>
-  <meta name="description" content="Herramientas técnicas de electrónica y radiofrecuencia. Convierte dBm, dBW, vatios y relaciones de potencia con fórmulas y ejemplos.">
+  <meta name="description" content="Calculadoras gratuitas de electrónica y radiofrecuencia con fórmulas, ejemplos resueltos y resultados en el navegador.">
   <link rel="canonical" href="https://herramientas-ingenieria.t001s.workers.dev/">
   <link rel="alternate" hreflang="es" href="https://herramientas-ingenieria.t001s.workers.dev/">
   <link rel="alternate" hreflang="en" href="https://herramientas-ingenieria.t001s.workers.dev/en/">
@@ -13,19 +13,20 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_ES">
   <meta property="og:title" content="Herramientas de ingeniería">
-  <meta property="og:description" content="Herramientas técnicas de electrónica y radiofrecuencia. Convierte dBm, dBW, vatios y relaciones de potencia con fórmulas y ejemplos.">
+  <meta property="og:description" content="Calculadoras gratuitas de electrónica y radiofrecuencia con fórmulas, ejemplos resueltos y resultados en el navegador.">
   <meta property="og:url" content="https://herramientas-ingenieria.t001s.workers.dev/">
-  <meta property="og:image" content="https://herramientas-ingenieria.t001s.workers.dev/assets/img/v1/social.png">
+  <meta property="og:image" content="https://herramientas-ingenieria.t001s.workers.dev/assets/img/v1/engineering-tools.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="dB, dBm, dBW">
+  <meta property="og:image:alt" content="Gráficas de potencia y respuesta de circuitos">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Herramientas de ingeniería">
-  <meta name="twitter:description" content="Herramientas técnicas de electrónica y radiofrecuencia. Convierte dBm, dBW, vatios y relaciones de potencia con fórmulas y ejemplos.">
-  <meta name="twitter:image" content="https://herramientas-ingenieria.t001s.workers.dev/assets/img/v1/social.png">
-  <meta name="twitter:image:alt" content="dB, dBm, dBW">
+  <meta name="twitter:description" content="Calculadoras gratuitas de electrónica y radiofrecuencia con fórmulas, ejemplos resueltos y resultados en el navegador.">
+  <meta name="twitter:image" content="https://herramientas-ingenieria.t001s.workers.dev/assets/img/v1/engineering-tools.png">
+  <meta name="twitter:image:alt" content="Gráficas de potencia y respuesta de circuitos">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/assets/css/v1/site.css">
+  <link rel="stylesheet" href="/assets/css/v1/tools.css">
 </head>
 <body>
   <a class="skip" href="#main">Saltar al contenido</a>
@@ -33,7 +34,7 @@
     <div class="container header-inner">
       <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Herramientas de ingeniería</a>
       <nav class="site-nav">
-        <a class="nav-tool" href="/herramientas/conversor-db-dbm-dbw/">Conversor</a>
+        <a class="nav-tool" href="/herramientas/">Herramientas</a>
         <a class="language-link" id="language-link" href="/en/" lang="en" hreflang="en">English</a>
       </nav>
     </div>
@@ -44,7 +45,7 @@
         <div class="home-copy">
           <h1>Herramientas de ingeniería</h1>
           <p>Cálculos de electrónica y radiofrecuencia con fórmulas, unidades y ejemplos que puedes verificar.</p>
-          <a class="button button-primary hero-cta" href="/herramientas/conversor-db-dbm-dbw/">Abrir el conversor <span aria-hidden="true">→</span></a>
+          <a class="button button-primary hero-cta" href="/herramientas/">Explorar herramientas <span aria-hidden="true">→</span></a>
           <span class="hero-meta">Cálculo en tu navegador</span>
         </div>
         <div class="home-graphic" aria-hidden="true">
@@ -56,14 +57,23 @@
       </div>
     </section>
     <section class="container home-tools">
-      <h2>Herramientas disponibles</h2>
-      <a class="tool-card" href="/herramientas/conversor-db-dbm-dbw/">
-        <div>
-          <h3>Conversor de dB, dBm y dBW</h3>
-          <p>Pasa de vatios a niveles absolutos de potencia y convierte ganancias o pérdidas expresadas en decibelios.</p>
-        </div>
-        <span class="card-arrow" aria-hidden="true">→</span>
-      </a>
+      <h2 class="tools-grid-title">Herramientas disponibles</h2>
+      <div class="tools-grid">
+        <a class="tool-card" href="/herramientas/conversor-db-dbm-dbw/">
+          <div>
+            <h3>Conversor de dB, dBm y dBW</h3>
+            <p>Convierte niveles de potencia, vatios y relaciones expresadas en decibelios.</p>
+          </div>
+          <span class="card-arrow" aria-hidden="true">→</span>
+        </a>
+        <a class="tool-card" href="/herramientas/presupuesto-enlace-rf/">
+          <div>
+            <h3>Presupuesto de enlace RF</h3>
+            <p>Estima la pérdida en espacio libre, la potencia recibida y el margen del enlace.</p>
+          </div>
+          <span class="card-arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
     </section>
   </main>
   <footer class="site-footer">

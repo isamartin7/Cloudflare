@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { convertPower, convertRatio, formatNumber, parseNumber } from '../public/assets/js/v1/power.js';
+import { convertPower, convertRatio, formatNumber, parseNumber } from '../public/assets/js/v2/power.js';
 
 test('one milliwatt is the dBm reference', () => {
   // 10 log10(1 mW / 1 mW) = 10 log10(1) = 0.

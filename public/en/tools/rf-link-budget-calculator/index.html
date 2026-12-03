@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>RF link budget calculator | Engineering tools</title>
+  <meta name="description" content="Estimate EIRP, free-space path loss, received power and link margin from your radio and antenna specifications. Calculate the range for a chosen margin.">
+  <link rel="canonical" href="https://herramientas-ingenieria.t001s.workers.dev/en/tools/rf-link-budget-calculator/">
+  <link rel="alternate" hreflang="es" href="https://herramientas-ingenieria.t001s.workers.dev/herramientas/presupuesto-enlace-rf/">
+  <link rel="alternate" hreflang="en" href="https://herramientas-ingenieria.t001s.workers.dev/en/tools/rf-link-budget-calculator/">
+  <link rel="alternate" hreflang="x-default" href="https://herramientas-ingenieria.t001s.workers.dev/herramientas/presupuesto-enlace-rf/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:title" content="RF link budget calculator | Engineering tools">
+  <meta property="og:description" content="Estimate EIRP, free-space path loss, received power and link margin from your radio and antenna specifications. Calculate the range for a chosen margin.">
+  <meta property="og:url" content="https://herramientas-ingenieria.t001s.workers.dev/en/tools/rf-link-budget-calculator/">
+  <meta property="og:image" content="https://herramientas-ingenieria.t001s.workers.dev/assets/img/v1/rf-link-budget.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Two antennas with free-space path loss between them">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="RF link budget calculator | Engineering tools">
+  <meta name="twitter:description" content="Estimate EIRP, free-space path loss, received power and link margin from your radio and antenna specifications. Calculate the range for a chosen margin.">
+  <meta name="twitter:image" content="https://herramientas-ingenieria.t001s.workers.dev/assets/img/v1/rf-link-budget.png">
+  <meta name="twitter:image:alt" content="Two antennas with free-space path loss between them">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/v1/site.css">
+  <link rel="stylesheet" href="/assets/css/v1/tools.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "RF link budget calculator",
+      "description": "Estimate EIRP, free-space path loss, received power and link margin from your radio and antenna specifications. Calculate the range for a chosen margin.",
+      "url": "https://herramientas-ingenieria.t001s.workers.dev/en/tools/rf-link-budget-calculator/",
+      "inLanguage": "en",
+      "image": "https://herramientas-ingenieria.t001s.workers.dev/assets/img/v1/rf-link-budget.png",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "offers": {
+        "@type": "Offer",
+        "price": 0,
+        "priceCurrency": "EUR"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "url": "https://herramientas-ingenieria.t001s.workers.dev/en/tools/rf-link-budget-calculator/",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Which receiver sensitivity should I enter?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use the datasheet value for the bandwidth, data rate and radio mode of your link. Check the measurement criterion too, such as a specified error rate."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does a negative link margin mean?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The model puts the received signal below the sensitivity threshold you entered. A margin of −4 dB means the signal is 4 dB short at the receiver input."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I enter feed-line loss as a negative number?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Enter the amount of attenuation. For a cable that loses 2 dB, enter 2. The calculator subtracts it from the budget."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does EIRP relate to transmitter power?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "EIRP takes the conducted power, subtracts transmitter-side feed losses and adds the transmit antenna gain in the link direction. It can be higher or lower than the conducted power."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does line of sight guarantee the calculated range?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A visible path is helpful. A partial obstruction of the first Fresnel zone or a strong reflection can still reduce the signal, even where the antennas can see each other."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <script type="module" src="/assets/js/v1/rf-link-budget-ui.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/en/"><span class="brand-mark" aria-hidden="true"></span>Engineering tools</a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="nav-tool" href="/en/tools/">Tools</a>
+        <a class="language-link" id="language-link" href="/herramientas/presupuesto-enlace-rf/" lang="es" hreflang="es">Español</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="tool-intro">
+      <div class="container">
+        <h1>RF link budget calculator</h1>
+        <p>Work out how much signal reaches your receiver, how far it sits above the sensitivity threshold, and the ideal range at a chosen margin.</p>
+      </div>
+    </div>
+    <div class="container tool-content">
+      <section id="calculator" class="engineering-tool engineering-tool-rf" data-engineering-tool aria-labelledby="calc-title">
+        <div class="calculator-panel">
+          <div class="calculator-fields">
+            <h2 id="calc-title">Link parameters</h2>
+            <fieldset class="engineering-group">
+              <legend>Transmit side</legend>
+              <div class="controls">
+              <div class="field">
+                <label for="rf-tx-power">Transmit power</label>
+                <input id="rf-tx-power" data-field="txPower" type="text" inputmode="text" value="20" autocomplete="off" spellcheck="false" aria-describedby="rf-input-hint">
+              </div>
+              <div class="field">
+                <label for="rf-tx-power-unit">Power unit</label>
+                <select id="rf-tx-power-unit" data-field="txPowerUnit">
+                  <option value="dBm" selected>dBm</option>
+                  <option value="W">W</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="rf-tx-gain">Tx antenna gain (dBi)</label>
+                <input id="rf-tx-gain" data-field="txGain" type="text" inputmode="text" value="5" autocomplete="off" spellcheck="false" aria-describedby="rf-input-hint">
+              </div>
+              <div class="field">
+                <label for="rf-tx-loss">Tx losses (dB)</label>
+                <input id="rf-tx-loss" data-field="txLoss" type="text" inputmode="text" value="1" autocomplete="off" spellcheck="false" aria-describedby="rf-input-hint">
+              </div>
+              </div>
+            </fieldset>
+            <fieldset class="engineering-group">
+              <legend>Radio path</legend>
+              <div class="controls">
+              <div class="field">
+                <label for="rf-frequency">Frequency</label>
+                <input id="rf-frequency" data-field="frequency" type="text" inputmode="text" value="2.4" autocomplete="off" spellcheck="false" aria-describedby="rf-input-hint">
+              </div>
+              <div class="field">
+                <label for="rf-frequency-unit">Frequency unit</label>
+                <select id="rf-frequency-unit" data-field="frequencyUnit">
+                  <option value="Hz">Hz</option>
+                  <option value="kHz">kHz</option>
+                  <option value="MHz">MHz</option>
+                  <option value="GHz" selected>GHz</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="rf-distance">Distance</label>
+                <input id="rf-distance" data-field="distance" type="text" inputmode="text" value="1" autocomplete="off" spellcheck="false" aria-describedby="rf-input-hint">
+              </div>
+              <div class="field">
+                <label for="rf-distance-unit">Distance unit</label>
+                <select id="rf-distance-unit" data-field="distanceUnit">
+                  <option value="m">m</option>
+                  <option value="km" selected>km</option>
+                  <option value="mi">mi</option>
+                </select>
+              </div>
+              </div>
+            </fieldset>
+            <fieldset class="engineering-group">
+              <legend>Receive side</legend>
+              <div class="controls">
+              <div class="field">
+                <label for="rf-rx-gain">Rx antenna gain (dBi)</label>
+                <input id="rf-rx-gain" data-field="rxGain" type="text" inputmode="text" value="5" autocomplete="off" spellcheck="false" aria-describedby="rf-input-hint">
+              </div>
+              <div class="field">
+                <label for="rf-rx-loss">Rx losses (dB)</label>
+                <input id="rf-rx-loss" data-field="rxLoss" type="text" inputmode="text" value="1" autocomplete="off" spellcheck="false" aria-describedby="rf-input-hint">
+              </div>
+              <div class="field">
+                <label for="rf-sensitivity">Receiver sensitivity (dBm)</label>
+                <input id="rf-sensitivity" data-field="sensitivity" type="text" inputmode="text" value="-90" autocomplete="off" spellcheck="false" aria-describedby="rf-input-hint">
+              </div>
+              <div class="field">
+                <label for="rf-target-margin">Target margin (dB, optional)</label>
+                <input id="rf-target-margin" data-field="targetMargin" type="text" inputmode="text" value="10" autocomplete="off" spellcheck="false" aria-describedby="rf-input-hint">
+              </div>
+              </div>
+            </fieldset>
+            <div class="controls engineering-precision">
+              <div class="field">
+                <label for="rf-precision">Significant digits</label>
+                <select id="rf-precision" data-precision>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                  <option value="5">5</option>
+                  <option value="6" selected>6</option>
+                  <option value="7">7</option>
+                  <option value="8">8</option>
+                  <option value="9">9</option>
+                  <option value="10">10</option>
+                </select>
+              </div>
+            </div>
+            <p id="rf-input-hint" class="field-hint">Use a decimal point or comma. Scientific notation such as 2.4e3 is accepted. Enter loss magnitudes as positive numbers or zero.</p>
+            <p class="field-error" data-error hidden></p>
+          </div>
+          <div class="calculator-result">
+            <h3>Results</h3>
+            <div data-result>
+              <dl class="result-metrics">
+                <div><dt>EIRP</dt><dd>24 dBm</dd></div>
+                <div><dt>Free-space path loss (FSPL)</dt><dd>100.044 dB</dd></div>
+                <div><dt>Received power</dt><dd>-72.0442 dBm</dd></div>
+                <div><dt>Link margin</dt><dd>17.9558 dB</dd></div>
+                <div><dt>Theoretical maximum distance</dt><dd>2.49913 km</dd></div>
+              </dl>
+            </div>
+            <div class="result-actions">
+              <button type="button" class="button button-primary" data-copy>Copy result</button>
+              <button type="button" class="button button-secondary" data-share>Copy link</button>
+            </div>
+            <p class="tool-status" data-feedback role="status"></p>
+            <div class="share-fallback" data-fallback hidden>
+              <label for="rf-copy-text">Text to copy</label>
+              <input id="rf-copy-text" data-copy-text type="text" readonly spellcheck="false">
+            </div>
+            <p class="visually-hidden" data-announcement role="status"></p>
+          </div>
+        </div>
+        <div class="examples">
+          <span>Load an example</span>
+          <button type="button" data-example="first">20 dBm · 2.4 GHz</button>
+          <button type="button" data-example="second">1 W · 1 GHz</button>
+        </div>
+        <p class="disclaimer">For guidance only. Verify the inputs and results. Avoid using this estimate for critical, safety-related or clinical decisions.</p>
+        <noscript><p class="disclaimer">Enable JavaScript to update the results. The equations and worked examples are available below.</p></noscript>
+      </section>
+      <article class="technical" aria-labelledby="rf-formulas">
+        <h2 id="rf-formulas">How the link budget is calculated</h2>
+        <section>
+          <h3>Where to measure power</h3>
+          <p>Start with the conducted power at the transmitter output. Subtract the losses between that output and the antenna, then add antenna gain in the direction of the receiver. This gives the equivalent isotropically radiated power, or EIRP. On the other side, subtract feed-line losses before comparing the result with the receiver sensitivity specified at its input.</p>
+        </section>
+        <section>
+          <h3>Equations</h3>
+          <ul class="equations">
+            <li>EIRP = P<sub>Tx</sub> + G<sub>Tx</sub> − L<sub>Tx</sub> (dBm)</li>
+            <li>FSPL = 32.44 + 20 log<sub>10</sub>(d<sub>km</sub>) + 20 log<sub>10</sub>(f<sub>MHz</sub>) (dB)</li>
+            <li>P<sub>Rx</sub> = EIRP − FSPL + G<sub>Rx</sub> − L<sub>Rx</sub> (dBm)</li>
+            <li>M = P<sub>Rx</sub> − S<sub>Rx</sub> (dB)</li>
+            <li>L<sub>max</sub> = EIRP + G<sub>Rx</sub> − L<sub>Rx</sub> − S<sub>Rx</sub> − M<sub>target</sub> (dB)</li>
+            <li>d<sub>max</sub> = 10<sup>(L<sub>max</sub> − 32.44 − 20 log<sub>10</sub>(f<sub>MHz</sub>))/20</sup> (km)</li>
+          </ul>
+          <p>ITU-R P.525-5, section 2.3, gives the free-space attenuation equation from Friis. Expressing distance in kilometres and frequency in megahertz gives 20 log<sub>10</sub>(4π × 10<sup>9</sup> / c) ≈ 32.44778 for the constant. This calculator uses 32.44. The gain and loss accounting follows the link budget in ITU-R M.1225, Table 6.</p>
+        </section>
+        <section>
+          <h3>Limits of the range estimate</h3>
+          <p>This is an ideal free-space calculation for far-field antennas with compatible polarisation. It leaves out rain, obstacles, Fresnel zone blockage and multipath fading. The computed distance is where the free-space result reaches the target margin. Terrain, the radio horizon and antenna installation can all shorten the usable range.</p>
+        </section>
+        <section>
+          <h3>Worked examples</h3>
+          <div class="worked-examples">
+            <div><h4>A 2.4 GHz link over 1 km</h4><p>Start with 20 dBm and add 5 dBi of transmit antenna gain, then take away 1 dB of feed loss. EIRP is 24 dBm. After around 100.04 dB of path loss, plus 5 dBi of receive antenna gain and minus 1 dB of receive feed loss, the receiver gets <strong>−72.04 dBm</strong>. That is 17.96 dB above a −90 dBm sensitivity. A 10 dB target leaves an ideal range of about 2.50 km.</p></div>
+            <div><h4>A one-watt transmitter at 1 GHz</h4><p>With zero antenna gains and feed losses, EIRP is 30 dBm. At 1,000 m, subtract 92.44 dB of free-space loss to get <strong>−62.44 dBm</strong>. A −80 dBm receiver has 17.56 dB of margin here. For a 10 dB target, the model gives 10<sup>(17.56 − 10)/20</sup> ≈ 2.39 km.</p></div>
+          </div>
+        </section>
+        <section class="faq">
+          <h3>RF link budget FAQ</h3>
+          <details>
+            <summary>Which receiver sensitivity should I enter?</summary>
+            <p>Use the datasheet value for the bandwidth, data rate and radio mode of your link. Check the measurement criterion too, such as a specified error rate.</p>
+          </details>
+          <details>
+            <summary>What does a negative link margin mean?</summary>
+            <p>The model puts the received signal below the sensitivity threshold you entered. A margin of −4 dB means the signal is 4 dB short at the receiver input.</p>
+          </details>
+          <details>
+            <summary>Should I enter feed-line loss as a negative number?</summary>
+            <p>Enter the amount of attenuation. For a cable that loses 2 dB, enter 2. The calculator subtracts it from the budget.</p>
+          </details>
+          <details>
+            <summary>How does EIRP relate to transmitter power?</summary>
+            <p>EIRP takes the conducted power, subtracts transmitter-side feed losses and adds the transmit antenna gain in the link direction. It can be higher or lower than the conducted power.</p>
+          </details>
+          <details>
+            <summary>Does line of sight guarantee the calculated range?</summary>
+            <p>A visible path is helpful. A partial obstruction of the first Fresnel zone or a strong reflection can still reduce the signal, even where the antennas can see each other.</p>
+          </details>
+        </section>
+      </article>
+    </div>
+    <section class="container related-tools" aria-labelledby="related-tools-title">
+      <h2 id="related-tools-title">Related tools</h2>
+      <ul>
+        <li><a href="/en/tools/conversor-db-dbm-dbw/">dB, dBm and dBW converter</a></li>
+      </ul>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="/en/"><span class="brand-mark" aria-hidden="true"></span>Engineering tools</a>
+      <nav aria-label="Site information">
+        <a href="/en/legal-notice/">Legal notice</a>
+        <a href="/en/privacy/">Privacy policy</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
