@@ -20,7 +20,8 @@ async function htmlFiles(directory) {
   const files = await Promise.all(entries.map((entry) => {
     const path = join(directory, entry.name);
     if (entry.isDirectory()) return htmlFiles(path);
-    return entry.isFile() && entry.name.endsWith('.html') ? [path] : [];
+    const verification = /^(?:google.*|yandex_[a-z\d]+)\.html$/i.test(entry.name);
+    return entry.isFile() && entry.name.endsWith('.html') && !verification ? [path] : [];
   }));
   return files.flat().sort();
 }
