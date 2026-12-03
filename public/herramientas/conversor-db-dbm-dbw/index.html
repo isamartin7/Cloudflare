@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Conversor de dB, dBm y dBW | Herramientas de ingeniería</title>
+  <meta name="description" content="Convierte dBm, dBW, W, mW, µW y relaciones de potencia en dB. Ajusta las cifras significativas y consulta las fórmulas y ejemplos resueltos.">
+  <link rel="canonical" href="https://herramientas-ingenieria.isa-martin-1996.workers.dev/herramientas/conversor-db-dbm-dbw/">
+  <link rel="alternate" hreflang="es" href="https://herramientas-ingenieria.isa-martin-1996.workers.dev/herramientas/conversor-db-dbm-dbw/">
+  <link rel="alternate" hreflang="en" href="https://herramientas-ingenieria.isa-martin-1996.workers.dev/en/tools/conversor-db-dbm-dbw/">
+  <link rel="alternate" hreflang="x-default" href="https://herramientas-ingenieria.isa-martin-1996.workers.dev/herramientas/conversor-db-dbm-dbw/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Conversor de dB, dBm y dBW | Herramientas de ingeniería">
+  <meta property="og:description" content="Convierte dBm, dBW, W, mW, µW y relaciones de potencia en dB. Ajusta las cifras significativas y consulta las fórmulas y ejemplos resueltos.">
+  <meta property="og:url" content="https://herramientas-ingenieria.isa-martin-1996.workers.dev/herramientas/conversor-db-dbm-dbw/">
+  <meta property="og:image" content="https://herramientas-ingenieria.isa-martin-1996.workers.dev/assets/img/v1/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="dB, dBm, dBW">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Conversor de dB, dBm y dBW | Herramientas de ingeniería">
+  <meta name="twitter:description" content="Convierte dBm, dBW, W, mW, µW y relaciones de potencia en dB. Ajusta las cifras significativas y consulta las fórmulas y ejemplos resueltos.">
+  <meta name="twitter:image" content="https://herramientas-ingenieria.isa-martin-1996.workers.dev/assets/img/v1/social.png">
+  <meta name="twitter:image:alt" content="dB, dBm, dBW">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/v1/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Conversor de dB, dBm y dBW",
+      "description": "Convierte dBm, dBW, W, mW, µW y relaciones de potencia en dB. Ajusta las cifras significativas y consulta las fórmulas y ejemplos resueltos.",
+      "url": "https://herramientas-ingenieria.isa-martin-1996.workers.dev/herramientas/conversor-db-dbm-dbw/",
+      "inLanguage": "es",
+      "image": "https://herramientas-ingenieria.isa-martin-1996.workers.dev/assets/img/v1/social.png",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "offers": {
+        "@type": "Offer",
+        "price": 0,
+        "priceCurrency": "EUR"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "url": "https://herramientas-ingenieria.isa-martin-1996.workers.dev/herramientas/conversor-db-dbm-dbw/",
+      "inLanguage": "es",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Cuál es la diferencia entre dB, dBm y dBW?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "dB expresa una relación de potencias. dBm y dBW expresan un nivel de potencia con referencias fijas de 1 mW y 1 W, respectivamente."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuántos vatios son 0 dBm?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "0 dBm equivale a 1 mW, es decir, 0,001 W. El logaritmo de una relación de 1 da 0 dB."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Por qué puede ser negativo un valor en dBm?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Un valor negativo en dBm indica que la potencia está por debajo de 1 mW. Por ejemplo, −10 dBm equivale a 0,1 mW."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué significa una ganancia de 3 dB?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La relación de potencias es 10 elevado a 3/10, aproximadamente 1,995. Duplicar exactamente la potencia equivale a unos 3,0103 dB."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Puedo convertir dBm a voltios?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Necesitas conocer la relación entre tensión, corriente e impedancia de la carga. Para una carga resistiva se cumple P = V eficaz al cuadrado dividida por R. Esta herramienta trabaja con potencia y relaciones de potencia."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <script type="module" src="/assets/js/v1/calculator.js"></script>
+  <script type="module" src="/assets/js/v1/site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Herramientas de ingeniería</a>
+      <nav class="site-nav">
+        <a class="nav-tool" href="/herramientas/conversor-db-dbm-dbw/" aria-current="page">Conversor</a>
+        <a class="language-link" id="language-link" href="/en/tools/conversor-db-dbm-dbw/" lang="en" hreflang="en">English</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="tool-intro">
+      <div class="container">
+        <h1>Conversor de dB, dBm y dBW</h1>
+        <p>Convierte vatios y niveles de potencia, o calcula la relación entre dos potencias.</p>
+      </div>
+    </div>
+    <div class="container tool-content">
+      <section id="calculator" data-calculator aria-labelledby="calc-title">
+        <div class="calculator-panel">
+          <div class="calculator-fields">
+            <h2 id="calc-title">Calculadora de potencia</h2>
+            <div class="mode-switch" role="group" aria-label="Calculadora de potencia">
+              <button type="button" data-mode="power" aria-pressed="true">Potencia absoluta</button>
+              <button type="button" data-mode="ratio" aria-pressed="false">Relación de potencia</button>
+            </div>
+            <div class="controls">
+              <div class="field field-value">
+                <label for="source-value">Valor de entrada</label>
+                <input id="source-value" type="text" value="30" inputmode="text" autocomplete="off" spellcheck="false" aria-describedby="input-hint input-error">
+              </div>
+              <div class="field">
+                <label for="source-unit">Unidad de entrada</label>
+                <select id="source-unit">
+                <option value="dBm" selected>dBm</option>
+                <option value="dBW">dBW</option>
+                <option value="W">W</option>
+                <option value="mW">mW</option>
+                <option value="uW">µW</option>
+                <option value="nW">nW</option>
+                <option value="kW">kW</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="target-unit">Unidad de salida</label>
+                <select id="target-unit">
+                <option value="dBm">dBm</option>
+                <option value="dBW">dBW</option>
+                <option value="W" selected>W</option>
+                <option value="mW">mW</option>
+                <option value="uW">µW</option>
+                <option value="nW">nW</option>
+                <option value="kW">kW</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="precision">Cifras significativas</label>
+                <select id="precision">
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6" selected>6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="10">10</option>
+                </select>
+              </div>
+            </div>
+            <p id="input-hint" class="field-hint">Admite coma decimal, punto y notación científica.</p>
+            <p id="input-error" class="field-error" hidden></p>
+            <span id="error-announcer" class="visually-hidden" role="status" aria-atomic="true"></span>
+          </div>
+          <div class="calculator-result">
+            <h3 id="result-label">Resultado</h3>
+            <output id="conversion-result" for="source-value source-unit target-unit precision" aria-labelledby="result-label" aria-live="polite" aria-atomic="true"><span id="result-value">1</span> <span id="result-unit">W</span></output>
+            <p id="result-detail">30 dBm → W</p>
+            <div class="result-actions">
+              <button type="button" class="button button-primary" id="copy-result">Copiar resultado</button>
+              <button type="button" class="button button-secondary" id="share-link">Copiar enlace</button>
+            </div>
+            <p id="tool-status" role="status" class="tool-status"></p>
+            <div id="share-fallback" class="share-fallback" hidden>
+              <label for="share-url">Texto para copiar</label>
+              <input id="share-url" type="text" readonly spellcheck="false">
+            </div>
+          </div>
+        </div>
+        <div class="examples">
+          <span>Cargar un ejemplo</span>
+          <button type="button" data-example="transmitter">30 dBm a W</button>
+          <button type="button" data-example="attenuation">0,25 a dB</button>
+          <button type="button" data-example="reference">1 W a dBW</button>
+        </div>
+        <p class="disclaimer">Resultados orientativos. Verifica siempre el cálculo. Evita usarlo para decisiones críticas, de seguridad o clínicas.</p>
+        <noscript><p class="disclaimer">Activa JavaScript para calcular. Las fórmulas y los ejemplos resueltos están disponibles a continuación.</p></noscript>
+      </section>
+
+      <article class="technical" aria-labelledby="technical-title">
+        <h2 id="technical-title">Fórmulas y referencias</h2>
+        <section>
+          <h3>Qué calcula</h3>
+          <p>El modo de potencia absoluta convierte entre W, kW, mW, µW, nW, dBm y dBW. El modo de relación de potencia convierte entre P₁/P₂ y decibelios. Una relación mayor que 1 indica ganancia y una menor que 1 indica atenuación, tomando P₁ como salida y P₂ como referencia.</p>
+        </section>
+        <section>
+          <h3>Fórmulas</h3>
+          <ul class="equations">
+            <li>L<sub>dB</sub> = 10 log<sub>10</sub>(P₁ / P₂)</li>
+            <li>L<sub>dBm</sub> = 10 log<sub>10</sub>(P / 1 mW)</li>
+            <li>L<sub>dBW</sub> = 10 log<sub>10</sub>(P / 1 W)</li>
+            <li>L<sub>dBm</sub> = L<sub>dBW</sub> + 30</li>
+            <li>P = P<sub>ref</sub> × 10<sup>L/10</sup></li>
+            <li>P₁ / P₂ = 10<sup>L<sub>dB</sub>/10</sup></li>
+          </ul>
+          <p>Referencia técnica. Recomendación UIT-R V.574-5, anexo 1, apartados 1 y 6.1. La conversión de unidades lineales usa los prefijos decimales del SI.</p>
+        </section>
+        <section>
+          <h3>Supuestos y límites</h3>
+          <p>Introduce una potencia o relación lineal estrictamente positiva. En el límite de potencia cero, el nivel tiende a −∞. Los niveles en dBm, dBW o dB pueden ser negativos, cero o positivos. Las fórmulas son exactas para relaciones de potencia. El cálculo usa aritmética de coma flotante y redondea únicamente el resultado que se muestra. Si la conversión excede el rango representable, la herramienta lo indica.</p>
+        </section>
+        <section>
+          <h3>Ejemplos resueltos</h3>
+          <div class="worked-examples">
+            <div><h4>Convertir 30 dBm a vatios</h4><p>La referencia es 1 mW. Al despejar la potencia se obtiene 1 mW × 10<sup>30/10</sup> = 1000 mW = <strong>1 W</strong>. El mismo nivel vale 0 dBW.</p></div>
+            <div><h4>Cambio de nivel de 4 W a 1 W</h4><p>La relación de salida a entrada es 1 W / 4 W = 0,25. Su nivel es 10 log<sub>10</sub>(0,25) ≈ <strong>−6,0206 dB</strong>, lo que equivale a una pérdida de 6,0206 dB.</p></div>
+          </div>
+        </section>
+        <section class="faq">
+          <h3>Preguntas frecuentes</h3>
+          <details>
+            <summary>¿Cuál es la diferencia entre dB, dBm y dBW?</summary>
+            <p>dB expresa una relación de potencias. dBm y dBW expresan un nivel de potencia con referencias fijas de 1 mW y 1 W, respectivamente.</p>
+          </details>
+          <details>
+            <summary>¿Cuántos vatios son 0 dBm?</summary>
+            <p>0 dBm equivale a 1 mW, es decir, 0,001 W. El logaritmo de una relación de 1 da 0 dB.</p>
+          </details>
+          <details>
+            <summary>¿Por qué puede ser negativo un valor en dBm?</summary>
+            <p>Un valor negativo en dBm indica que la potencia está por debajo de 1 mW. Por ejemplo, −10 dBm equivale a 0,1 mW.</p>
+          </details>
+          <details>
+            <summary>¿Qué significa una ganancia de 3 dB?</summary>
+            <p>La relación de potencias es 10 elevado a 3/10, aproximadamente 1,995. Duplicar exactamente la potencia equivale a unos 3,0103 dB.</p>
+          </details>
+          <details>
+            <summary>¿Puedo convertir dBm a voltios?</summary>
+            <p>Necesitas conocer la relación entre tensión, corriente e impedancia de la carga. Para una carga resistiva se cumple P = V eficaz al cuadrado dividida por R. Esta herramienta trabaja con potencia y relaciones de potencia.</p>
+          </details>
+        </section>
+      </article>
+      <section id="recommended-resources" class="technical" aria-labelledby="resources-title" hidden>
+        <h2 id="resources-title">Recursos recomendados</h2>
+        <p>Algunos enlaces son de afiliado. El sitio puede recibir una comisión si compras a través de ellos.</p>
+        <ul id="resource-list"></ul>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Herramientas de ingeniería</a>
+      <nav aria-label="Información del sitio">
+        <a href="/aviso-legal/">Aviso legal</a>
+        <a href="/privacidad/">Política de privacidad</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

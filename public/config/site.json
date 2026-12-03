@@ -1,0 +1,10 @@
+{
+  "baseUrl": "https://herramientas-ingenieria.isa-martin-1996.workers.dev",
+  "affiliates": {
+    "enabled": false,
+    "resources": []
+  },
+  "proUpsell": {
+    "enabled": false
+  }
+}

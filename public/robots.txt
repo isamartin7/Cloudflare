@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://herramientas-ingenieria.isa-martin-1996.workers.dev/sitemap.xml
