@@ -129,6 +129,11 @@ test('power doubling is approximately 3.0103 dB', () => {
   assert.ok(Math.abs(convertRatio(2, 'ratio', 'dB') - 3.0103) < 1e-6);
 });
 
+test('zero power converts to zero in other linear power units', () => {
+  // 0 W × 1000 mW/W = 0 mW.
+  assert.equal(convertPower(0, 'W', 'mW'), 0);
+});
+
 test('zero linear power has no finite logarithmic level', () => {
   assert.throws(() => convertPower(0, 'W', 'dBm'), { code: 'non-positive' });
 });
@@ -137,7 +142,12 @@ test('negative linear power is outside the domain', () => {
   assert.throws(() => convertPower(-1, 'mW', 'W'), { code: 'non-positive' });
 });
 
-test('zero and negative input are outside the ratio domain', () => {
+test('a zero power ratio remains zero on a linear scale', () => {
+  // The numerator 0 W divided by any positive reference power equals 0.
+  assert.equal(convertRatio(0, 'ratio', 'ratio'), 0);
+});
+
+test('zero has no finite logarithmic ratio and negative ratios are outside the domain', () => {
   assert.throws(() => convertRatio(0, 'ratio', 'dB'), { code: 'non-positive' });
   assert.throws(() => convertRatio(-2, 'ratio', 'ratio'), { code: 'non-positive' });
 });

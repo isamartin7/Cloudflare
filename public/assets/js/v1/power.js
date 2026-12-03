@@ -76,6 +76,7 @@ export function convertPower(input, fromUnit, toUnit) {
 
   const value = parseNumber(input);
   if (fromLinear) {
+    if (value === 0 && toLinear) return 0;
     requirePositive(value);
   }
   if (from === to) {
@@ -117,6 +118,7 @@ export function convertRatio(input, from, to) {
 
   const value = parseNumber(input);
   if (from === 'ratio') {
+    if (value === 0 && to === 'ratio') return 0;
     requirePositive(value);
   }
   if (from === to) {
