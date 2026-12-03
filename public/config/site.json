@@ -1,0 +1,10 @@
+{
+  "baseUrl": "https://herramientas-ingenieria.t001s.workers.dev",
+  "affiliates": {
+    "enabled": false,
+    "resources": []
+  },
+  "proUpsell": {
+    "enabled": false
+  }
+}

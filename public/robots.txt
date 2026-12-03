@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://herramientas-ingenieria.t001s.workers.dev/sitemap.xml

@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>dB, dBm and dBW converter | Engineering tools</title>
+  <meta name="description" content="Convert dBm, dBW, W, mW, µW and power ratios in dB. Set significant figures and check the formulas and worked examples.">
+  <link rel="canonical" href="https://herramientas-ingenieria.t001s.workers.dev/en/tools/conversor-db-dbm-dbw/">
+  <link rel="alternate" hreflang="es" href="https://herramientas-ingenieria.t001s.workers.dev/herramientas/conversor-db-dbm-dbw/">
+  <link rel="alternate" hreflang="en" href="https://herramientas-ingenieria.t001s.workers.dev/en/tools/conversor-db-dbm-dbw/">
+  <link rel="alternate" hreflang="x-default" href="https://herramientas-ingenieria.t001s.workers.dev/herramientas/conversor-db-dbm-dbw/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="dB, dBm and dBW converter | Engineering tools">
+  <meta property="og:description" content="Convert dBm, dBW, W, mW, µW and power ratios in dB. Set significant figures and check the formulas and worked examples.">
+  <meta property="og:url" content="https://herramientas-ingenieria.t001s.workers.dev/en/tools/conversor-db-dbm-dbw/">
+  <meta property="og:image" content="https://herramientas-ingenieria.t001s.workers.dev/assets/img/v1/social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="dB, dBm, dBW">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="dB, dBm and dBW converter | Engineering tools">
+  <meta name="twitter:description" content="Convert dBm, dBW, W, mW, µW and power ratios in dB. Set significant figures and check the formulas and worked examples.">
+  <meta name="twitter:image" content="https://herramientas-ingenieria.t001s.workers.dev/assets/img/v1/social.png">
+  <meta name="twitter:image:alt" content="dB, dBm, dBW">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/v1/site.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "dB, dBm and dBW converter",
+      "description": "Convert dBm, dBW, W, mW, µW and power ratios in dB. Set significant figures and check the formulas and worked examples.",
+      "url": "https://herramientas-ingenieria.t001s.workers.dev/en/tools/conversor-db-dbm-dbw/",
+      "inLanguage": "en",
+      "image": "https://herramientas-ingenieria.t001s.workers.dev/assets/img/v1/social.png",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "offers": {
+        "@type": "Offer",
+        "price": 0,
+        "priceCurrency": "EUR"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "url": "https://herramientas-ingenieria.t001s.workers.dev/en/tools/conversor-db-dbm-dbw/",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the difference between dB, dBm and dBW?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "dB expresses a power ratio. dBm and dBW express a power level relative to fixed references of 1 mW and 1 W, respectively."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many watts is 0 dBm?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "0 dBm equals 1 mW, or 0.001 W. The logarithm of a ratio of 1 gives 0 dB."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why can a dBm reading be negative?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A negative value in dBm means the power is below 1 mW. For example, −10 dBm equals 0.1 mW."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does 3 dB of gain mean?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The power ratio is 10 raised to the power 3/10, approximately 1.995. Exactly double the power is about 3.0103 dB."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I convert dBm to volts?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You need the relationship between voltage, current and load impedance. For a resistive load, P equals RMS voltage squared divided by R. This tool works with powers and power ratios."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <script type="module" src="/assets/js/v1/calculator.js"></script>
+  <script type="module" src="/assets/js/v1/site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/en/"><span class="brand-mark" aria-hidden="true"></span>Engineering tools</a>
+      <nav class="site-nav">
+        <a class="nav-tool" href="/en/tools/conversor-db-dbm-dbw/" aria-current="page">Converter</a>
+        <a class="language-link" id="language-link" href="/herramientas/conversor-db-dbm-dbw/" lang="es" hreflang="es">Español</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="tool-intro">
+      <div class="container">
+        <h1>dB, dBm and dBW converter</h1>
+        <p>Convert watts and power levels, or calculate the ratio of two powers.</p>
+      </div>
+    </div>
+    <div class="container tool-content">
+      <section id="calculator" data-calculator aria-labelledby="calc-title">
+        <div class="calculator-panel">
+          <div class="calculator-fields">
+            <h2 id="calc-title">Power calculator</h2>
+            <div class="mode-switch" role="group" aria-label="Power calculator">
+              <button type="button" data-mode="power" aria-pressed="true">Absolute power</button>
+              <button type="button" data-mode="ratio" aria-pressed="false">Power ratio</button>
+            </div>
+            <div class="controls">
+              <div class="field field-value">
+                <label for="source-value">Input value</label>
+                <input id="source-value" type="text" value="30" inputmode="text" autocomplete="off" spellcheck="false" aria-describedby="input-hint input-error">
+              </div>
+              <div class="field">
+                <label for="source-unit">Input unit</label>
+                <select id="source-unit">
+                <option value="dBm" selected>dBm</option>
+                <option value="dBW">dBW</option>
+                <option value="W">W</option>
+                <option value="mW">mW</option>
+                <option value="uW">µW</option>
+                <option value="nW">nW</option>
+                <option value="kW">kW</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="target-unit">Output unit</label>
+                <select id="target-unit">
+                <option value="dBm">dBm</option>
+                <option value="dBW">dBW</option>
+                <option value="W" selected>W</option>
+                <option value="mW">mW</option>
+                <option value="uW">µW</option>
+                <option value="nW">nW</option>
+                <option value="kW">kW</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="precision">Significant figures</label>
+                <select id="precision">
+                <option value="3">3</option>
+                <option value="4">4</option>
+                <option value="5">5</option>
+                <option value="6" selected>6</option>
+                <option value="7">7</option>
+                <option value="8">8</option>
+                <option value="9">9</option>
+                <option value="10">10</option>
+                </select>
+              </div>
+            </div>
+            <p id="input-hint" class="field-hint">Accepts decimal points, decimal commas and scientific notation.</p>
+            <p id="input-error" class="field-error" hidden></p>
+            <span id="error-announcer" class="visually-hidden" role="status" aria-atomic="true"></span>
+          </div>
+          <div class="calculator-result">
+            <h3 id="result-label">Result</h3>
+            <output id="conversion-result" for="source-value source-unit target-unit precision" aria-labelledby="result-label" aria-live="polite" aria-atomic="true"><span id="result-value">1</span> <span id="result-unit">W</span></output>
+            <p id="result-detail">30 dBm → W</p>
+            <div class="result-actions">
+              <button type="button" class="button button-primary" id="copy-result">Copy result</button>
+              <button type="button" class="button button-secondary" id="share-link">Copy link</button>
+            </div>
+            <p id="tool-status" role="status" class="tool-status"></p>
+            <div id="share-fallback" class="share-fallback" hidden>
+              <label for="share-url">Text to copy</label>
+              <input id="share-url" type="text" readonly spellcheck="false">
+            </div>
+          </div>
+        </div>
+        <div class="examples">
+          <span>Load an example</span>
+          <button type="button" data-example="transmitter">30 dBm to W</button>
+          <button type="button" data-example="attenuation">0.25 to dB</button>
+          <button type="button" data-example="reference">1 W to dBW</button>
+        </div>
+        <p class="disclaimer">Results are for guidance. Always verify the calculation. Avoid using it for critical, safety-related or clinical decisions.</p>
+        <noscript><p class="disclaimer">Enable JavaScript to calculate. The formulas and worked examples remain available below.</p></noscript>
+      </section>
+
+      <article class="technical" aria-labelledby="technical-title">
+        <h2 id="technical-title">Formulas and references</h2>
+        <section>
+          <h3>What it calculates</h3>
+          <p>Absolute power mode converts between W, kW, mW, µW, nW, dBm and dBW. Power ratio mode converts between P₁/P₂ and decibels. A ratio above 1 indicates gain and a ratio below 1 indicates attenuation, with P₁ as the output and P₂ as the reference.</p>
+        </section>
+        <section>
+          <h3>Formulas</h3>
+          <ul class="equations">
+            <li>L<sub>dB</sub> = 10 log<sub>10</sub>(P₁ / P₂)</li>
+            <li>L<sub>dBm</sub> = 10 log<sub>10</sub>(P / 1 mW)</li>
+            <li>L<sub>dBW</sub> = 10 log<sub>10</sub>(P / 1 W)</li>
+            <li>L<sub>dBm</sub> = L<sub>dBW</sub> + 30</li>
+            <li>P = P<sub>ref</sub> × 10<sup>L/10</sup></li>
+            <li>P₁ / P₂ = 10<sup>L<sub>dB</sub>/10</sup></li>
+          </ul>
+          <p>Technical reference. Recommendation ITU-R V.574-5, Annex 1, sections 1 and 6.1. Linear unit conversions use SI decimal prefixes.</p>
+        </section>
+        <section>
+          <h3>Assumptions and limits</h3>
+          <p>The linear scale accepts zero. Converting a power or ratio to a logarithmic level requires a strictly positive input. As the input approaches zero, the level tends to −∞. Values in dBm, dBW or dB can be negative, zero or positive. The formulas are exact for power ratios. The calculator uses floating-point arithmetic and rounds the displayed result only. It reports conversions outside the representable range.</p>
+        </section>
+        <section>
+          <h3>Worked examples</h3>
+          <div class="worked-examples">
+            <div><h4>Convert 30 dBm to watts</h4><p>The reference is 1 mW. Solving for power gives 1 mW × 10<sup>30/10</sup> = 1000 mW = <strong>1 W</strong>. The same level is 0 dBW.</p></div>
+            <div><h4>Find the level change from 4 W to 1 W</h4><p>The output-to-input ratio is 1 W / 4 W = 0.25. Its level is 10 log<sub>10</sub>(0.25) ≈ <strong>−6.0206 dB</strong>, equivalent to a loss of 6.0206 dB.</p></div>
+          </div>
+        </section>
+        <section class="faq">
+          <h3>Frequently asked questions</h3>
+          <details>
+            <summary>What is the difference between dB, dBm and dBW?</summary>
+            <p>dB expresses a power ratio. dBm and dBW express a power level relative to fixed references of 1 mW and 1 W, respectively.</p>
+          </details>
+          <details>
+            <summary>How many watts is 0 dBm?</summary>
+            <p>0 dBm equals 1 mW, or 0.001 W. The logarithm of a ratio of 1 gives 0 dB.</p>
+          </details>
+          <details>
+            <summary>Why can a dBm reading be negative?</summary>
+            <p>A negative value in dBm means the power is below 1 mW. For example, −10 dBm equals 0.1 mW.</p>
+          </details>
+          <details>
+            <summary>What does 3 dB of gain mean?</summary>
+            <p>The power ratio is 10 raised to the power 3/10, approximately 1.995. Exactly double the power is about 3.0103 dB.</p>
+          </details>
+          <details>
+            <summary>Can I convert dBm to volts?</summary>
+            <p>You need the relationship between voltage, current and load impedance. For a resistive load, P equals RMS voltage squared divided by R. This tool works with powers and power ratios.</p>
+          </details>
+        </section>
+      </article>
+      <section id="recommended-resources" class="technical" aria-labelledby="resources-title" hidden>
+        <h2 id="resources-title">Recommended resources</h2>
+        <p>Some links are affiliate links. The site may earn a commission if you purchase through them.</p>
+        <ul id="resource-list"></ul>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="/en/"><span class="brand-mark" aria-hidden="true"></span>Engineering tools</a>
+      <nav aria-label="Site information">
+        <a href="/en/legal-notice/">Legal notice</a>
+        <a href="/en/privacy/">Privacy policy</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
