@@ -66,6 +66,9 @@
 .related-tools { margin-block: 1.8rem 2rem; }
 .related-tools ul { margin-block: .6rem 0; padding-inline-start: 1.2rem; }
 .related-tools a { display: inline-flex; align-items: center; min-block-size: 2.75rem; }
+@media (max-width: 32rem) {
+  .engineering-tool .field:has([data-mode]) { grid-column: 1 / -1; }
+}
 @media (min-width: 42rem) {
   .engineering-tool .split-calculator .calculator-panel,
   .engineering-tool-rf .calculator-panel { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
