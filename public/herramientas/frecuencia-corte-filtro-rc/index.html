@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Calculadora de filtro RC | Herramientas de ingeniería</title>
+  <meta name="description" content="Calcula frecuencia de corte, resistencia o capacidad de un filtro RC paso bajo o alto. Obtén constante de tiempo, atenuación y fase.">
+  <link rel="canonical" href="https://herramientas-ingenieria.t001s.workers.dev/herramientas/frecuencia-corte-filtro-rc/">
+  <link rel="alternate" hreflang="es" href="https://herramientas-ingenieria.t001s.workers.dev/herramientas/frecuencia-corte-filtro-rc/">
+  <link rel="alternate" hreflang="en" href="https://herramientas-ingenieria.t001s.workers.dev/en/tools/rc-filter-cutoff-calculator/">
+  <link rel="alternate" hreflang="x-default" href="https://herramientas-ingenieria.t001s.workers.dev/herramientas/frecuencia-corte-filtro-rc/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Calculadora de filtro RC | Herramientas de ingeniería">
+  <meta property="og:description" content="Calcula frecuencia de corte, resistencia o capacidad de un filtro RC paso bajo o alto. Obtén constante de tiempo, atenuación y fase.">
+  <meta property="og:url" content="https://herramientas-ingenieria.t001s.workers.dev/herramientas/frecuencia-corte-filtro-rc/">
+  <meta property="og:image" content="https://herramientas-ingenieria.t001s.workers.dev/assets/img/v1/rc-filter-social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Diagrama de las respuestas paso bajo y paso alto de un filtro RC">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Calculadora de filtro RC | Herramientas de ingeniería">
+  <meta name="twitter:description" content="Calcula frecuencia de corte, resistencia o capacidad de un filtro RC paso bajo o alto. Obtén constante de tiempo, atenuación y fase.">
+  <meta name="twitter:image" content="https://herramientas-ingenieria.t001s.workers.dev/assets/img/v1/rc-filter-social.png">
+  <meta name="twitter:image:alt" content="Diagrama de las respuestas paso bajo y paso alto de un filtro RC">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/v1/site.css">
+  <link rel="stylesheet" href="/assets/css/v1/tools.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Calculadora de filtro RC",
+      "description": "Calcula frecuencia de corte, resistencia o capacidad de un filtro RC paso bajo o alto. Obtén constante de tiempo, atenuación y fase.",
+      "url": "https://herramientas-ingenieria.t001s.workers.dev/herramientas/frecuencia-corte-filtro-rc/",
+      "inLanguage": "es",
+      "image": "https://herramientas-ingenieria.t001s.workers.dev/assets/img/v1/rc-filter-social.png",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "offers": {
+        "@type": "Offer",
+        "price": 0,
+        "priceCurrency": "EUR"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "url": "https://herramientas-ingenieria.t001s.workers.dev/herramientas/frecuencia-corte-filtro-rc/",
+      "inLanguage": "es",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Por qué se usa −3 dB para definir el corte?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A la frecuencia de corte, la amplitud es 1/√2 respecto a la banda de paso. Eso da −3,0103 dB y corresponde a la mitad de la potencia cuando se compara sobre la misma impedancia."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué pasa si duplico el valor de R o de C?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Si duplicas solo uno de los componentes, la frecuencia de corte se reduce a la mitad y la constante de tiempo se duplica."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Por qué el corte medido difiere del calculado?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Comprueba la tolerancia de los componentes, la resistencia de salida del generador y la impedancia de la sonda o de la etapa siguiente. Estas impedancias alteran la respuesta que mide el circuito real."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Tiene fase un paso alto a 0 Hz?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La salida ideal es cero, por lo que su nivel es −∞ dB y la fase queda indefinida. El límite de fase al bajar la frecuencia hacia 0 Hz desde valores positivos es +90°."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Cuánto atenúa un paso bajo a diez veces su frecuencia de corte?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Con f/fc = 10, la magnitud es 1/√101 y el nivel relativo es −20,0432 dB. La pendiente se aproxima a −20 dB por década lejos de la frecuencia de corte."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <script type="module" src="/assets/js/v1/rc-filter-ui.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Herramientas de ingeniería</a>
+      <nav class="site-nav">
+        <a class="nav-tool" href="/herramientas/">Herramientas</a>
+        <a class="language-link" id="language-link" href="/en/tools/rc-filter-cutoff-calculator/" lang="en" hreflang="en">English</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="tool-intro">
+      <div class="container">
+        <h1>Calculadora de filtro RC</h1>
+        <p>Calcula la frecuencia de corte de un filtro RC paso bajo o paso alto. Despeja R o C y comprueba la atenuación y la fase a otra frecuencia.</p>
+      </div>
+    </div>
+    <div class="container tool-content">
+      <section id="calculator" class="engineering-tool" data-engineering-tool aria-labelledby="calc-title">
+        <div class="split-calculator">
+          <div class="calculator-panel">
+            <div class="calculator-fields">
+              <h2 id="calc-title">Dimensiona el filtro</h2>
+              <div class="controls">
+                <div class="field">
+                  <label for="rc-mode">Qué calcular</label>
+                  <select id="rc-mode" data-mode>
+                    <option value="cutoff" selected>Frecuencia de corte</option>
+                    <option value="resistance">Resistencia</option>
+                    <option value="capacitance">Capacidad</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="rc-topology">Tipo de filtro</label>
+                  <select id="rc-topology" data-field="topology">
+                    <option value="low-pass" selected>Paso bajo</option>
+                    <option value="high-pass">Paso alto</option>
+                  </select>
+                </div>
+                <div class="field" data-for="cutoff capacitance">
+                  <label for="rc-resistance">Resistencia R</label>
+                  <input id="rc-resistance" data-field="resistance" type="text" inputmode="text" autocomplete="off" spellcheck="false" value="10">
+                </div>
+                <div class="field" data-for="cutoff capacitance">
+                  <label for="rc-resistance-unit">Unidad de resistencia</label>
+                  <select id="rc-resistance-unit" data-field="resistanceUnit">
+                    <option value="ohm">Ω</option>
+                    <option value="kohm" selected>kΩ</option>
+                    <option value="Mohm">MΩ</option>
+                  </select>
+                </div>
+                <div class="field" data-for="cutoff resistance">
+                  <label for="rc-capacitance">Capacidad C</label>
+                  <input id="rc-capacitance" data-field="capacitance" type="text" inputmode="text" autocomplete="off" spellcheck="false" value="100">
+                </div>
+                <div class="field" data-for="cutoff resistance">
+                  <label for="rc-capacitance-unit">Unidad de capacidad</label>
+                  <select id="rc-capacitance-unit" data-field="capacitanceUnit">
+                    <option value="pF">pF</option>
+                    <option value="nF" selected>nF</option>
+                    <option value="uF">µF</option>
+                    <option value="mF">mF</option>
+                    <option value="F">F</option>
+                  </select>
+                </div>
+                <div class="field" data-for="capacitance resistance" hidden>
+                  <label for="rc-cutoff">Corte objetivo</label>
+                  <input id="rc-cutoff" data-field="cutoff" type="text" inputmode="text" autocomplete="off" spellcheck="false" value="1">
+                </div>
+                <div class="field" data-for="capacitance resistance" hidden>
+                  <label for="rc-cutoff-unit">Unidad del corte</label>
+                  <select id="rc-cutoff-unit" data-field="cutoffUnit">
+                    <option value="Hz">Hz</option>
+                    <option value="kHz" selected>kHz</option>
+                    <option value="MHz">MHz</option>
+                    <option value="GHz">GHz</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="rc-frequency">Frecuencia de análisis (opcional)</label>
+                  <input id="rc-frequency" data-field="frequency" type="text" inputmode="text" autocomplete="off" spellcheck="false" value="159,154943">
+                </div>
+                <div class="field">
+                  <label for="rc-frequency-unit">Unidad de frecuencia</label>
+                  <select id="rc-frequency-unit" data-field="frequencyUnit">
+                    <option value="Hz" selected>Hz</option>
+                    <option value="kHz">kHz</option>
+                    <option value="MHz">MHz</option>
+                    <option value="GHz">GHz</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="rc-precision">Cifras significativas</label>
+                  <select id="rc-precision" data-precision>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6" selected>6</option>
+                    <option value="7">7</option>
+                    <option value="8">8</option>
+                    <option value="9">9</option>
+                    <option value="10">10</option>
+                  </select>
+                </div>
+              </div>
+              <p class="field-hint">Introduce números con coma, punto decimal o notación científica. Puedes dejar en blanco la frecuencia de análisis para calcular solo el dimensionado.</p>
+              <p class="field-error" data-error hidden></p>
+            </div>
+            <div class="calculator-result">
+              <h3 id="rc-result-label">Resultado</h3>
+              <div data-result role="region" aria-labelledby="rc-result-label">
+                <dl class="result-metrics">
+                  <div><dt>Frecuencia de corte</dt><dd>159,155 Hz</dd></div>
+                  <div><dt>Constante de tiempo</dt><dd>1 ms</dd></div>
+                  <div><dt>Ganancia de tensión</dt><dd>−3,0103 dB</dd></div>
+                  <div><dt>Fase</dt><dd>−45 °</dd></div>
+                </dl>
+              </div>
+              <span class="visually-hidden" data-announcement role="status" aria-atomic="true"></span>
+              <div class="result-actions">
+                <button type="button" class="button button-primary" data-copy>Copiar resultado</button>
+                <button type="button" class="button button-secondary" data-share>Copiar enlace</button>
+              </div>
+              <p class="tool-status" data-feedback role="status"></p>
+              <div class="share-fallback" data-fallback hidden>
+                <label for="rc-copy-text">Texto para copiar</label>
+                <textarea id="rc-copy-text" rows="3" data-copy-text readonly spellcheck="false"></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="examples">
+          <span>Cargar un ejemplo</span>
+          <button type="button" data-example="first">Paso bajo de 159 Hz</button>
+          <button type="button" data-example="second">Paso alto de 1 kHz</button>
+        </div>
+        <p class="disclaimer">Resultados orientativos para un circuito ideal. Verifica el diseño y las mediciones antes de aplicarlo. Evita usar esta herramienta en decisiones críticas, de seguridad o clínicas.</p>
+        <noscript><p class="disclaimer">Activa JavaScript para calcular. Puedes consultar las fórmulas y los ejemplos resueltos a continuación.</p></noscript>
+      </section>
+
+      <article class="technical" aria-labelledby="technical-title">
+        <h2 id="technical-title">Respuesta de un filtro RC de primer orden</h2>
+        <section>
+          <h3>Dónde se mide la salida</h3>
+          <p>Un filtro RC utiliza una resistencia y un condensador en serie. Si tomas la salida en el condensador, obtienes un paso bajo. Si la tomas en la resistencia, obtienes un paso alto. El orden de los componentes y el punto de medida determinan qué parte del espectro llega a la salida.</p>
+        </section>
+        <section>
+          <h3>Frecuencia de corte, atenuación y fase</h3>
+          <p>Usa R en ohmios, C en faradios y f en hercios. Define x = f/f<sub>c</sub>. El nivel relativo se expresa respecto a la tensión de entrada. Evalúa la arcotangente en grados.</p>
+          <ul class="equations">
+            <li>τ = RC; f<sub>c</sub> = 1/(2πRC)</li>
+            <li>C = 1/(2πRf<sub>c</sub>); R = 1/(2πCf<sub>c</sub>)</li>
+            <li>Paso bajo. |H| = 1/√(1 + x²), φ = −arctan(x)</li>
+            <li>Paso alto. |H| = x/√(1 + x²), φ = 90° − arctan(x), f &gt; 0</li>
+            <li>Ganancia de tensión. 20 log<sub>10</sub>(|H|) dB</li>
+          </ul>
+          <p>Referencia de las funciones de transferencia y fase. Analog Devices, <cite>Basic Linear Design</cite>, capítulo 8, figura 8.66 y ecuaciones 8-21 y 8-23. La relación de amplitudes en dB sigue NIST SP 811, apartado 8.7.</p>
+        </section>
+        <section>
+          <h3>Qué cambia en un circuito real</h3>
+          <p>El cálculo supone una fuente ideal de impedancia cero y una salida sin carga. La impedancia de la fuente y la de carga modifican la resistencia efectiva que ve el condensador y desplazan el corte. Las tolerancias de R y C y los parásitos de la placa también pueden alejar la medición del valor nominal. La ganancia en dB es un nivel con signo. Un resultado de −3,01 dB equivale a una atenuación de 3,01 dB.</p>
+        </section>
+        <section>
+          <h3>Ejemplos resueltos</h3>
+          <div class="worked-examples">
+            <div>
+              <h4>Filtrar ruido por encima de 159 Hz</h4>
+              <p>Con R = 10 kΩ y C = 100 nF, τ = 10 000 Ω × 10⁻⁷ F = <strong>1 ms</strong>. El corte es 1/(2π × 0,001 s) ≈ <strong>159,15 Hz</strong>. A ese punto, la amplitud baja a 1/√2, el nivel es −3,0103 dB y la fase del paso bajo es −45°.</p>
+            </div>
+            <div>
+              <h4>Elegir C para un paso alto de 1 kHz</h4>
+              <p>Si R = 1 kΩ, C = 1/(2π × 1000 Hz × 1000 Ω) ≈ <strong>159,155 nF</strong>. A 100 Hz, f/f<sub>c</sub> = 0,1. El paso alto da |H| = 0,1/√1,01, un nivel de −20,0432 dB y una fase de +84,29°.</p>
+            </div>
+          </div>
+        </section>
+        <section class="faq">
+          <h3>Preguntas frecuentes</h3>
+          <details>
+            <summary>¿Por qué se usa −3 dB para definir el corte?</summary>
+            <p>A la frecuencia de corte, la amplitud es 1/√2 respecto a la banda de paso. Eso da −3,0103 dB y corresponde a la mitad de la potencia cuando se compara sobre la misma impedancia.</p>
+          </details>
+          <details>
+            <summary>¿Qué pasa si duplico el valor de R o de C?</summary>
+            <p>Si duplicas solo uno de los componentes, la frecuencia de corte se reduce a la mitad y la constante de tiempo se duplica.</p>
+          </details>
+          <details>
+            <summary>¿Por qué el corte medido difiere del calculado?</summary>
+            <p>Comprueba la tolerancia de los componentes, la resistencia de salida del generador y la impedancia de la sonda o de la etapa siguiente. Estas impedancias alteran la respuesta que mide el circuito real.</p>
+          </details>
+          <details>
+            <summary>¿Tiene fase un paso alto a 0 Hz?</summary>
+            <p>La salida ideal es cero, por lo que su nivel es −∞ dB y la fase queda indefinida. El límite de fase al bajar la frecuencia hacia 0 Hz desde valores positivos es +90°.</p>
+          </details>
+          <details>
+            <summary>¿Cuánto atenúa un paso bajo a diez veces su frecuencia de corte?</summary>
+            <p>Con f/fc = 10, la magnitud es 1/√101 y el nivel relativo es −20,0432 dB. La pendiente se aproxima a −20 dB por década lejos de la frecuencia de corte.</p>
+          </details>
+        </section>
+      </article>
+    </div>
+    <section class="container related-tools" aria-labelledby="related-tools-title">
+      <h2 id="related-tools-title">Herramientas relacionadas</h2>
+      <ul>
+        <li><a href="/herramientas/divisor-tension-series-e/">Divisor de tensión con series E</a></li>
+        <li><a href="/herramientas/presupuesto-enlace-rf/">Presupuesto de enlace RF</a></li>
+      </ul>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Herramientas de ingeniería</a>
+      <nav aria-label="Información del sitio">
+        <a href="/aviso-legal/">Aviso legal</a>
+        <a href="/privacidad/">Política de privacidad</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

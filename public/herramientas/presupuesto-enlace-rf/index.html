@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Calculadora de presupuesto de enlace RF | Herramientas de ingeniería</title>
+  <meta name="description" content="Calcula la PIRE, la pérdida en espacio libre, la potencia recibida y el margen de un enlace RF. Estima la distancia máxima para un margen objetivo.">
+  <link rel="canonical" href="https://herramientas-ingenieria.t001s.workers.dev/herramientas/presupuesto-enlace-rf/">
+  <link rel="alternate" hreflang="es" href="https://herramientas-ingenieria.t001s.workers.dev/herramientas/presupuesto-enlace-rf/">
+  <link rel="alternate" hreflang="en" href="https://herramientas-ingenieria.t001s.workers.dev/en/tools/rf-link-budget-calculator/">
+  <link rel="alternate" hreflang="x-default" href="https://herramientas-ingenieria.t001s.workers.dev/herramientas/presupuesto-enlace-rf/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:title" content="Calculadora de presupuesto de enlace RF | Herramientas de ingeniería">
+  <meta property="og:description" content="Calcula la PIRE, la pérdida en espacio libre, la potencia recibida y el margen de un enlace RF. Estima la distancia máxima para un margen objetivo.">
+  <meta property="og:url" content="https://herramientas-ingenieria.t001s.workers.dev/herramientas/presupuesto-enlace-rf/">
+  <meta property="og:image" content="https://herramientas-ingenieria.t001s.workers.dev/assets/img/v1/rf-link-budget.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Esquema de dos antenas con pérdida en espacio libre entre ellas">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Calculadora de presupuesto de enlace RF | Herramientas de ingeniería">
+  <meta name="twitter:description" content="Calcula la PIRE, la pérdida en espacio libre, la potencia recibida y el margen de un enlace RF. Estima la distancia máxima para un margen objetivo.">
+  <meta name="twitter:image" content="https://herramientas-ingenieria.t001s.workers.dev/assets/img/v1/rf-link-budget.png">
+  <meta name="twitter:image:alt" content="Esquema de dos antenas con pérdida en espacio libre entre ellas">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/v1/site.css">
+  <link rel="stylesheet" href="/assets/css/v1/tools.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Calculadora de presupuesto de enlace RF",
+      "description": "Calcula la PIRE, la pérdida en espacio libre, la potencia recibida y el margen de un enlace RF. Estima la distancia máxima para un margen objetivo.",
+      "url": "https://herramientas-ingenieria.t001s.workers.dev/herramientas/presupuesto-enlace-rf/",
+      "inLanguage": "es",
+      "image": "https://herramientas-ingenieria.t001s.workers.dev/assets/img/v1/rf-link-budget.png",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "offers": {
+        "@type": "Offer",
+        "price": 0,
+        "priceCurrency": "EUR"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "url": "https://herramientas-ingenieria.t001s.workers.dev/herramientas/presupuesto-enlace-rf/",
+      "inLanguage": "es",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Qué sensibilidad del receptor debo usar?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Usa la del modo, ancho de banda y velocidad de datos previstos. Comprueba también el criterio de medida de la ficha técnica, por ejemplo una tasa de error determinada."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué indica un margen negativo?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La potencia recibida estimada queda por debajo de la sensibilidad que has indicado. Un margen de −4 dB implica un déficit de 4 dB a la entrada del receptor en este modelo."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Las pérdidas se introducen con un signo menos?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Introduce la magnitud de la pérdida. Si hay 2 dB de atenuación entre el transmisor y la antena, escribe 2. La calculadora la resta de la cadena."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿La PIRE equivale a la potencia del transmisor?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La PIRE incluye la ganancia de la antena transmisora en la dirección del enlace y descuenta las pérdidas de alimentación. Puede ser mayor o menor que la potencia conducida."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Basta con que las antenas tengan visión directa?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La visión directa es un buen punto de partida. Los obstáculos dentro de la primera zona de Fresnel y las reflexiones pueden degradar el enlace incluso cuando las antenas se ven entre sí."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <script type="module" src="/assets/js/v1/rf-link-budget-ui.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Herramientas de ingeniería</a>
+      <nav class="site-nav" aria-label="Navegación principal">
+        <a class="nav-tool" href="/herramientas/">Herramientas</a>
+        <a class="language-link" id="language-link" href="/en/tools/rf-link-budget-calculator/" lang="en" hreflang="en">English</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="tool-intro">
+      <div class="container">
+        <h1>Calculadora de presupuesto de enlace RF</h1>
+        <p>Estima la señal que llega al receptor a partir de la potencia transmitida, las antenas y la separación. Compara el resultado con la sensibilidad.</p>
+      </div>
+    </div>
+    <div class="container tool-content">
+      <section id="calculator" class="engineering-tool engineering-tool-rf" data-engineering-tool aria-labelledby="calc-title">
+        <div class="calculator-panel">
+          <div class="calculator-fields">
+            <h2 id="calc-title">Parámetros del enlace</h2>
+            <fieldset class="engineering-group">
+              <legend>Transmisión</legend>
+              <div class="controls">
+              <div class="field">
+                <label for="rf-tx-power">Potencia de transmisión</label>
+                <input id="rf-tx-power" data-field="txPower" type="text" inputmode="text" value="20" autocomplete="off" spellcheck="false" aria-describedby="rf-input-hint">
+              </div>
+              <div class="field">
+                <label for="rf-tx-power-unit">Unidad de potencia</label>
+                <select id="rf-tx-power-unit" data-field="txPowerUnit">
+                  <option value="dBm" selected>dBm</option>
+                  <option value="W">W</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="rf-tx-gain">Ganancia de antena Tx (dBi)</label>
+                <input id="rf-tx-gain" data-field="txGain" type="text" inputmode="text" value="5" autocomplete="off" spellcheck="false" aria-describedby="rf-input-hint">
+              </div>
+              <div class="field">
+                <label for="rf-tx-loss">Pérdidas en Tx (dB)</label>
+                <input id="rf-tx-loss" data-field="txLoss" type="text" inputmode="text" value="1" autocomplete="off" spellcheck="false" aria-describedby="rf-input-hint">
+              </div>
+              </div>
+            </fieldset>
+            <fieldset class="engineering-group">
+              <legend>Trayecto</legend>
+              <div class="controls">
+              <div class="field">
+                <label for="rf-frequency">Frecuencia</label>
+                <input id="rf-frequency" data-field="frequency" type="text" inputmode="text" value="2,4" autocomplete="off" spellcheck="false" aria-describedby="rf-input-hint">
+              </div>
+              <div class="field">
+                <label for="rf-frequency-unit">Unidad de frecuencia</label>
+                <select id="rf-frequency-unit" data-field="frequencyUnit">
+                  <option value="Hz">Hz</option>
+                  <option value="kHz">kHz</option>
+                  <option value="MHz">MHz</option>
+                  <option value="GHz" selected>GHz</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="rf-distance">Distancia</label>
+                <input id="rf-distance" data-field="distance" type="text" inputmode="text" value="1" autocomplete="off" spellcheck="false" aria-describedby="rf-input-hint">
+              </div>
+              <div class="field">
+                <label for="rf-distance-unit">Unidad de distancia</label>
+                <select id="rf-distance-unit" data-field="distanceUnit">
+                  <option value="m">m</option>
+                  <option value="km" selected>km</option>
+                  <option value="mi">mi</option>
+                </select>
+              </div>
+              </div>
+            </fieldset>
+            <fieldset class="engineering-group">
+              <legend>Recepción</legend>
+              <div class="controls">
+              <div class="field">
+                <label for="rf-rx-gain">Ganancia de antena Rx (dBi)</label>
+                <input id="rf-rx-gain" data-field="rxGain" type="text" inputmode="text" value="5" autocomplete="off" spellcheck="false" aria-describedby="rf-input-hint">
+              </div>
+              <div class="field">
+                <label for="rf-rx-loss">Pérdidas en Rx (dB)</label>
+                <input id="rf-rx-loss" data-field="rxLoss" type="text" inputmode="text" value="1" autocomplete="off" spellcheck="false" aria-describedby="rf-input-hint">
+              </div>
+              <div class="field">
+                <label for="rf-sensitivity">Sensibilidad del receptor (dBm)</label>
+                <input id="rf-sensitivity" data-field="sensitivity" type="text" inputmode="text" value="-90" autocomplete="off" spellcheck="false" aria-describedby="rf-input-hint">
+              </div>
+              <div class="field">
+                <label for="rf-target-margin">Margen objetivo (dB, opcional)</label>
+                <input id="rf-target-margin" data-field="targetMargin" type="text" inputmode="text" value="10" autocomplete="off" spellcheck="false" aria-describedby="rf-input-hint">
+              </div>
+              </div>
+            </fieldset>
+            <div class="controls engineering-precision">
+              <div class="field">
+                <label for="rf-precision">Cifras significativas</label>
+                <select id="rf-precision" data-precision>
+                  <option value="3">3</option>
+                  <option value="4">4</option>
+                  <option value="5">5</option>
+                  <option value="6" selected>6</option>
+                  <option value="7">7</option>
+                  <option value="8">8</option>
+                  <option value="9">9</option>
+                  <option value="10">10</option>
+                </select>
+              </div>
+            </div>
+            <p id="rf-input-hint" class="field-hint">Usa punto o coma decimal. Se admite notación científica, como 2,4e3. Introduce las pérdidas con valores positivos o cero.</p>
+            <p class="field-error" data-error hidden></p>
+          </div>
+          <div class="calculator-result">
+            <h3>Resultados</h3>
+            <div data-result>
+              <dl class="result-metrics">
+                <div><dt>PIRE (EIRP)</dt><dd>24 dBm</dd></div>
+                <div><dt>Pérdida en espacio libre (FSPL)</dt><dd>100,044 dB</dd></div>
+                <div><dt>Potencia recibida</dt><dd>-72,0442 dBm</dd></div>
+                <div><dt>Margen del enlace</dt><dd>17,9558 dB</dd></div>
+                <div><dt>Distancia máxima teórica</dt><dd>2,49913 km</dd></div>
+              </dl>
+            </div>
+            <div class="result-actions">
+              <button type="button" class="button button-primary" data-copy>Copiar resultado</button>
+              <button type="button" class="button button-secondary" data-share>Copiar enlace</button>
+            </div>
+            <p class="tool-status" data-feedback role="status"></p>
+            <div class="share-fallback" data-fallback hidden>
+              <label for="rf-copy-text">Texto para copiar</label>
+              <textarea id="rf-copy-text" data-copy-text rows="3" readonly spellcheck="false"></textarea>
+            </div>
+            <p class="visually-hidden" data-announcement role="status" aria-atomic="true"></p>
+          </div>
+        </div>
+        <div class="examples">
+          <span>Cargar un ejemplo</span>
+          <button type="button" data-example="first">20 dBm · 2,4 GHz</button>
+          <button type="button" data-example="second">1 W · 1 GHz</button>
+        </div>
+        <p class="disclaimer">Resultados orientativos. Verifica los datos y el cálculo. Evita usar esta estimación para decisiones críticas, de seguridad o clínicas.</p>
+        <noscript><p class="disclaimer">Activa JavaScript para actualizar los resultados. A continuación puedes consultar las fórmulas y los ejemplos resueltos.</p></noscript>
+      </section>
+      <article class="technical" aria-labelledby="rf-formulas">
+        <h2 id="rf-formulas">Fórmulas del presupuesto de enlace</h2>
+        <section>
+          <h3>Puntos de referencia</h3>
+          <p>Introduce la potencia disponible en la salida del transmisor antes de las pérdidas de su línea de alimentación. La PIRE, o EIRP en inglés, combina esa potencia con las pérdidas del lado transmisor y la ganancia de su antena en dirección al receptor. La potencia recibida se calcula a la entrada del receptor, después de las pérdidas de su línea. Usa una sensibilidad especificada para ese mismo punto y para el modo de radio que te interesa.</p>
+        </section>
+        <section>
+          <h3>Ecuaciones</h3>
+          <ul class="equations">
+            <li>PIRE = P<sub>Tx</sub> + G<sub>Tx</sub> − L<sub>Tx</sub> (dBm)</li>
+            <li>FSPL = 32,44 + 20 log<sub>10</sub>(d<sub>km</sub>) + 20 log<sub>10</sub>(f<sub>MHz</sub>) (dB)</li>
+            <li>P<sub>Rx</sub> = PIRE − FSPL + G<sub>Rx</sub> − L<sub>Rx</sub> (dBm)</li>
+            <li>M = P<sub>Rx</sub> − S<sub>Rx</sub> (dB)</li>
+            <li>L<sub>máx</sub> = PIRE + G<sub>Rx</sub> − L<sub>Rx</sub> − S<sub>Rx</sub> − M<sub>objetivo</sub> (dB)</li>
+            <li>d<sub>máx</sub> = 10<sup>(L<sub>máx</sub> − 32,44 − 20 log<sub>10</sub>(f<sub>MHz</sub>))/20</sup> (km)</li>
+          </ul>
+          <p>La recomendación UIT-R P.525-5, apartado 2.3, obtiene la pérdida a partir de la ecuación de Friis. Aquí se usa la constante aproximada 32,44. El valor obtenido de 20 log<sub>10</sub>(4π × 10<sup>9</sup> / c) es 32,44778… para kilómetros y megahercios. La recomendación UIT-R M.1225, tabla 6, describe la suma de ganancias y pérdidas y el presupuesto máximo de propagación.</p>
+        </section>
+        <section>
+          <h3>Cuándo sirve el modelo</h3>
+          <p>El cálculo supone espacio libre ideal, antenas en campo lejano y polarización compatible. No incorpora lluvia, obstáculos, obstrucción de la zona de Fresnel ni desvanecimiento por multitrayecto. La distancia máxima es la solución del modelo con el margen seleccionado. Un enlace real puede quedar limitado antes por el terreno, el horizonte radioeléctrico o las condiciones de instalación.</p>
+        </section>
+        <section>
+          <h3>Ejemplos resueltos</h3>
+          <div class="worked-examples">
+            <div><h4>Enlace a 2,4 GHz y 1 km</h4><p>Un transmisor de 20 dBm con 5 dBi y 1 dB de pérdidas tiene una PIRE de 24 dBm. Con 5 dBi y 1 dB de pérdidas en recepción, se obtiene 24 − 100,04 + 5 − 1 ≈ <strong>−72,04 dBm</strong>. Frente a −90 dBm de sensibilidad, quedan 17,96 dB. Si reservas 10 dB, el alcance teórico es de unos 2,50 km.</p></div>
+            <div><h4>Transmisor de 1 W a 1 GHz</h4><p>Usa 1000 m y antenas de 0 dBi sin pérdidas de línea. La PIRE vale 30 dBm y la FSPL es 92,44 dB. Llegan <strong>−62,44 dBm</strong>. Una sensibilidad de −80 dBm deja 17,56 dB de margen. Con un objetivo de 10 dB, la distancia resulta 10<sup>(17,56 − 10)/20</sup> ≈ 2,39 km.</p></div>
+          </div>
+        </section>
+        <section class="faq">
+          <h3>Preguntas sobre enlaces RF</h3>
+          <details>
+            <summary>¿Qué sensibilidad del receptor debo usar?</summary>
+            <p>Usa la del modo, ancho de banda y velocidad de datos previstos. Comprueba también el criterio de medida de la ficha técnica, por ejemplo una tasa de error determinada.</p>
+          </details>
+          <details>
+            <summary>¿Qué indica un margen negativo?</summary>
+            <p>La potencia recibida estimada queda por debajo de la sensibilidad que has indicado. Un margen de −4 dB implica un déficit de 4 dB a la entrada del receptor en este modelo.</p>
+          </details>
+          <details>
+            <summary>¿Las pérdidas se introducen con un signo menos?</summary>
+            <p>Introduce la magnitud de la pérdida. Si hay 2 dB de atenuación entre el transmisor y la antena, escribe 2. La calculadora la resta de la cadena.</p>
+          </details>
+          <details>
+            <summary>¿La PIRE equivale a la potencia del transmisor?</summary>
+            <p>La PIRE incluye la ganancia de la antena transmisora en la dirección del enlace y descuenta las pérdidas de alimentación. Puede ser mayor o menor que la potencia conducida.</p>
+          </details>
+          <details>
+            <summary>¿Basta con que las antenas tengan visión directa?</summary>
+            <p>La visión directa es un buen punto de partida. Los obstáculos dentro de la primera zona de Fresnel y las reflexiones pueden degradar el enlace incluso cuando las antenas se ven entre sí.</p>
+          </details>
+        </section>
+      </article>
+    </div>
+    <section class="container related-tools" aria-labelledby="related-tools-title">
+      <h2 id="related-tools-title">Herramientas relacionadas</h2>
+      <ul>
+        <li><a href="/herramientas/conversor-db-dbm-dbw/">Conversor de dB, dBm y dBW</a></li>
+        <li><a href="/herramientas/frecuencia-corte-filtro-rc/">Frecuencia de corte de un filtro RC</a></li>
+      </ul>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Herramientas de ingeniería</a>
+      <nav aria-label="Información del sitio">
+        <a href="/aviso-legal/">Aviso legal</a>
+        <a href="/privacidad/">Política de privacidad</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

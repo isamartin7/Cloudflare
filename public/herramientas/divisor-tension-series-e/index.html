@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Calculadora de divisor de tensión con series E | Herramientas de ingeniería</title>
+  <meta name="description" content="Calcula la salida de un divisor resistivo, propón resistencias E12, E24 o E96 y estima el efecto de la carga y la tolerancia.">
+  <link rel="canonical" href="https://herramientas-ingenieria.t001s.workers.dev/herramientas/divisor-tension-series-e/">
+  <link rel="alternate" hreflang="es" href="https://herramientas-ingenieria.t001s.workers.dev/herramientas/divisor-tension-series-e/">
+  <link rel="alternate" hreflang="en" href="https://herramientas-ingenieria.t001s.workers.dev/en/tools/voltage-divider-e-series-calculator/">
+  <link rel="alternate" hreflang="x-default" href="https://herramientas-ingenieria.t001s.workers.dev/herramientas/divisor-tension-series-e/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_ES">
+  <meta property="og:title" content="Calculadora de divisor de tensión con series E | Herramientas de ingeniería">
+  <meta property="og:description" content="Calcula la salida de un divisor resistivo, propón resistencias E12, E24 o E96 y estima el efecto de la carga y la tolerancia.">
+  <meta property="og:url" content="https://herramientas-ingenieria.t001s.workers.dev/herramientas/divisor-tension-series-e/">
+  <meta property="og:image" content="https://herramientas-ingenieria.t001s.workers.dev/assets/img/v1/voltage-divider.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Esquema de dos resistencias en serie con la salida en el punto intermedio">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Calculadora de divisor de tensión con series E | Herramientas de ingeniería">
+  <meta name="twitter:description" content="Calcula la salida de un divisor resistivo, propón resistencias E12, E24 o E96 y estima el efecto de la carga y la tolerancia.">
+  <meta name="twitter:image" content="https://herramientas-ingenieria.t001s.workers.dev/assets/img/v1/voltage-divider.png">
+  <meta name="twitter:image:alt" content="Esquema de dos resistencias en serie con la salida en el punto intermedio">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/v1/site.css">
+  <link rel="stylesheet" href="/assets/css/v1/tools.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Calculadora de divisor de tensión con series E",
+      "description": "Calcula la salida de un divisor resistivo, propón resistencias E12, E24 o E96 y estima el efecto de la carga y la tolerancia.",
+      "url": "https://herramientas-ingenieria.t001s.workers.dev/herramientas/divisor-tension-series-e/",
+      "inLanguage": "es",
+      "image": "https://herramientas-ingenieria.t001s.workers.dev/assets/img/v1/voltage-divider.png",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "offers": {
+        "@type": "Offer",
+        "price": 0,
+        "priceCurrency": "EUR"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "url": "https://herramientas-ingenieria.t001s.workers.dev/herramientas/divisor-tension-series-e/",
+      "inLanguage": "es",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Cuál es la resistencia superior?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "R₁ se conecta entre la entrada y la salida. R₂ va entre la salida y la referencia de 0 V. Si intercambias las resistencias, cambia la fracción de tensión del punto intermedio."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Por qué varias parejas pueden dar la misma salida?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Multiplicar ambas resistencias por el mismo factor conserva la relación R₂ / (R₁ + R₂). Aumentar ambas reduce la corriente en vacío y aumenta la resistencia de salida, por lo que la carga puede alterar más la tensión."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Puedo alimentar un circuito con un divisor?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "El divisor tiene una resistencia de salida. Un circuito que consume corriente cambia la tensión del punto intermedio. Para una entrada de medición importa su impedancia. Una alimentación estable suele requerir un regulador o una etapa de aislamiento."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿La serie E determina la tolerancia de cada resistencia?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La serie identifica los valores nominales disponibles. Para saber la tolerancia de un componente concreto, consulta su hoja de datos o marcado y selecciónala por separado en la calculadora."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué ocurre con la tensión si la entrada es negativa?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "La salida conserva el signo de la entrada y la misma fracción de su magnitud. La potencia disipada en las resistencias es positiva. Para diseñar una pareja, la tensión objetivo debe tener la misma polaridad y una magnitud menor."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <script type="module" src="/assets/js/v1/divider-ui.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Herramientas de ingeniería</a>
+      <nav class="site-nav">
+        <a class="nav-tool" href="/herramientas/">Herramientas</a>
+        <a class="language-link" id="language-link" href="/en/tools/voltage-divider-e-series-calculator/" lang="en" hreflang="en">English</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="tool-intro">
+      <div class="container">
+        <h1>Calculadora de divisor de tensión con series E</h1>
+        <p>Calcula la tensión de un divisor resistivo, elige resistencias normalizadas y comprueba cuánto se desplaza la salida al conectar una carga.</p>
+      </div>
+    </div>
+    <div class="container tool-content">
+      <section class="engineering-tool" data-engineering-tool aria-labelledby="calc-title">
+        <div class="calculator-panel">
+          <div class="calculator-fields">
+            <h2 id="calc-title">Configura el divisor</h2>
+            <div class="controls">
+              <div class="field">
+                <label for="divider-mode">Modo</label>
+                <select id="divider-mode" data-mode><option value="basic" selected>Salida sin carga</option><option value="design">Diseño con series E</option><option value="loaded">Salida con carga</option></select>
+              </div>
+              <div class="field">
+                <label for="divider-precision">Cifras significativas</label>
+                <select id="divider-precision" data-precision><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6" selected>6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select>
+              </div>
+              <div class="field">
+                <label for="vin">Tensión de entrada (V)</label>
+                <input id="vin" data-field="vin" type="text" inputmode="text" autocomplete="off" spellcheck="false" value="5" aria-describedby="divider-hint">
+              </div>
+              <div class="field">
+                <label for="tolerance">Tolerancia de R₁ y R₂</label>
+                <select id="tolerance" data-field="tolerance"><option value="0" selected>Sin tolerancia</option><option value="1">±1 %</option><option value="5">±5 %</option></select>
+              </div>
+              <div class="field" data-for="basic loaded">
+                <label for="r1">Resistencia superior R₁</label>
+                <input id="r1" data-field="r1" type="text" inputmode="text" autocomplete="off" spellcheck="false" value="10" aria-describedby="divider-hint">
+              </div>
+              <div class="field" data-for="basic loaded">
+                <label for="r1Unit">Unidad de R₁</label>
+                <select id="r1Unit" data-field="r1Unit"><option value="ohm">Ω</option><option value="kohm" selected>kΩ</option><option value="Mohm">MΩ</option></select>
+              </div>
+              <div class="field" data-for="basic loaded">
+                <label for="r2">Resistencia inferior R₂</label>
+                <input id="r2" data-field="r2" type="text" inputmode="text" autocomplete="off" spellcheck="false" value="10" aria-describedby="divider-hint">
+              </div>
+              <div class="field" data-for="basic loaded">
+                <label for="r2Unit">Unidad de R₂</label>
+                <select id="r2Unit" data-field="r2Unit"><option value="ohm">Ω</option><option value="kohm" selected>kΩ</option><option value="Mohm">MΩ</option></select>
+              </div>
+              <div class="field" data-for="loaded" hidden>
+                <label for="load">Resistencia de carga Rₗ</label>
+                <input id="load" data-field="load" type="text" inputmode="text" autocomplete="off" spellcheck="false" value="10" aria-describedby="divider-hint">
+              </div>
+              <div class="field" data-for="loaded" hidden>
+                <label for="loadUnit">Unidad de Rₗ</label>
+                <select id="loadUnit" data-field="loadUnit"><option value="ohm">Ω</option><option value="kohm" selected>kΩ</option><option value="Mohm">MΩ</option></select>
+              </div>
+              <div class="field" data-for="design" hidden>
+                <label for="target">Tensión objetivo (V)</label>
+                <input id="target" data-field="target" type="text" inputmode="text" autocomplete="off" spellcheck="false" value="3,3" aria-describedby="divider-hint">
+              </div>
+              <div class="field" data-for="design" hidden>
+                <label for="series">Serie de resistencias</label>
+                <select id="series" data-field="series"><option value="E12">E12</option><option value="E24" selected>E24</option><option value="E96">E96</option></select>
+              </div>
+              <div class="field" data-for="design" hidden>
+                <label for="minTotal">Resistencia total mínima</label>
+                <input id="minTotal" data-field="minTotal" type="text" inputmode="text" autocomplete="off" spellcheck="false" value="" aria-describedby="divider-hint">
+              </div>
+              <div class="field" data-for="design" hidden>
+                <label for="minTotalUnit">Unidad del mínimo</label>
+                <select id="minTotalUnit" data-field="minTotalUnit"><option value="ohm">Ω</option><option value="kohm" selected>kΩ</option><option value="Mohm">MΩ</option></select>
+              </div>
+              <div class="field" data-for="design" hidden>
+                <label for="maxTotal">Resistencia total máxima</label>
+                <input id="maxTotal" data-field="maxTotal" type="text" inputmode="text" autocomplete="off" spellcheck="false" value="" aria-describedby="divider-hint">
+              </div>
+              <div class="field" data-for="design" hidden>
+                <label for="maxTotalUnit">Unidad del máximo</label>
+                <select id="maxTotalUnit" data-field="maxTotalUnit"><option value="ohm">Ω</option><option value="kohm" selected>kΩ</option><option value="Mohm">MΩ</option></select>
+              </div>
+              <div class="field" data-for="design" hidden>
+                <label for="maxCurrent">Corriente máxima</label>
+                <input id="maxCurrent" data-field="maxCurrent" type="text" inputmode="text" autocomplete="off" spellcheck="false" value="" aria-describedby="divider-hint">
+              </div>
+              <div class="field" data-for="design" hidden>
+                <label for="maxCurrentUnit">Unidad de corriente</label>
+                <select id="maxCurrentUnit" data-field="maxCurrentUnit"><option value="A">A</option><option value="mA" selected>mA</option><option value="uA">µA</option></select>
+              </div>
+            </div>
+            <p id="divider-hint" class="field-hint">Puedes usar coma o punto decimal y notación científica. Los límites de diseño son opcionales.</p>
+            <p class="field-error" id="tool-input-error" data-error hidden></p>
+          </div>
+          <div class="calculator-result">
+            <h3>Resultados</h3>
+            <div data-result></div>
+            <p class="visually-hidden" data-announcement role="status" aria-atomic="true"></p>
+            <div class="result-actions">
+              <button type="button" class="button button-primary" data-copy disabled>Copiar resultado</button>
+              <button type="button" class="button button-secondary" data-share disabled>Copiar enlace</button>
+            </div>
+            <p class="tool-status" data-feedback role="status"></p>
+            <div class="share-fallback" data-fallback hidden>
+              <label for="divider-copy-text">Texto para copiar</label>
+              <textarea id="divider-copy-text" data-copy-text rows="3" readonly spellcheck="false"></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="examples">
+          <span>Cargar un ejemplo</span>
+          <button type="button" data-example="first">De 12 V a unos 3 V</button>
+          <button type="button" data-example="second">Carga de 10 kΩ</button>
+        </div>
+        <p class="disclaimer">Resultados orientativos para una fuente ideal y resistencias lineales. Comprueba en el circuito la tensión, la potencia admisible y qué corriente toma la carga antes de usar el divisor.</p>
+        <noscript><p class="disclaimer">Activa JavaScript para calcular. Los ejemplos resueltos se pueden consultar más abajo.</p></noscript>
+      </section>
+
+      <article class="technical" aria-labelledby="divider-explained">
+        <h2 id="divider-explained">Del circuito a la salida</h2>
+        <p>R₁ une la entrada y el punto de salida. R₂ une ese punto con la referencia de 0 V. Cuando se conecta una carga Rₗ entre salida y referencia, esta comparte tensión con R₂. Una carga finita reduce el valor equivalente del brazo inferior y acerca la salida a 0 V.</p>
+        <section>
+          <h3>Ecuaciones de un divisor resistivo</h3>
+          <ul class="equations">
+            <li>Sin carga, R<sub>b</sub> = R₂</li>
+            <li>Con carga, R<sub>b</sub> = R₂R<sub>L</sub> / (R₂ + R<sub>L</sub>)</li>
+            <li>V<sub>out</sub> = V<sub>in</sub> × R<sub>b</sub> / (R₁ + R<sub>b</sub>)</li>
+            <li>I<sub>in</sub> = V<sub>in</sub> / (R₁ + R<sub>b</sub>)</li>
+            <li>P₁ = I<sub>in</sub>² R₁, P₂ = V<sub>out</sub>² / R₂</li>
+          </ul>
+          <p>Las ecuaciones se deducen de la ley de Ohm y de las reglas de asociación en serie y paralelo. Referencia: OpenStax, University Physics, volumen 2, sección 10.2. Los valores nominales de E12, E24 y E96 provienen de IEC 60063:2015, tablas 1 y 2, contrastadas con la tabla 28372 de Vishay.</p>
+        </section>
+        <section>
+          <h3>Qué parejas se comparan</h3>
+          <p>El modo de diseño compara las parejas de la serie elegida entre 0,1 Ω y menos de 10 MΩ por componente. Ordena por error relativo absoluto. Para el mismo error prefiere la resistencia total más cercana a 10 kΩ. El error mostrado es 100 × (Vout / Vobjetivo − 1). Un signo negativo indica una magnitud menor que la deseada.</p>
+        </section>
+        <section>
+          <h3>Alcance de las restricciones y la tolerancia</h3>
+          <p>El diseño supone una fuente ideal y salida sin carga. Los límites de corriente y resistencia total se aplican a los valores nominales. El rango de tensión usa los extremos opuestos de tolerancia de R₁ y R₂, con Rₗ y la entrada fijas. Para prever una carga, comprueba la resistencia de entrada del equipo conectado. Dimensiona la potencia de los componentes con margen.</p>
+        </section>
+        <section>
+          <h3>Dos ejemplos resueltos</h3>
+          <div class="worked-examples">
+            <div><h4>Aproximar 3 V desde 12 V</h4><p>Con R₁ = 10 kΩ y R₂ = 3,3 kΩ, la salida es 12 × 3,3 / 13,3 ≈ 2,97744 V. La corriente de 12 V / 13,3 kΩ ≈ 0,902 mA atraviesa ambas resistencias. El error frente a 3 V es de aproximadamente −0,752 %.</p></div>
+            <div><h4>Una carga que vale lo mismo que R₂</h4><p>Con V<sub>in</sub> = 10 V y R₁ = R₂ = 10 kΩ, la salida sin carga es 5 V. Al conectar Rₗ = 10 kΩ, el brazo inferior queda en 5 kΩ y la salida se vuelve 10 × 5 / 15 ≈ 3,33333 V.</p></div>
+          </div>
+        </section>
+        <section class="faq">
+          <h3>Preguntas sobre el divisor</h3>
+          <details>
+            <summary>¿Cuál es la resistencia superior?</summary>
+            <p>R₁ se conecta entre la entrada y la salida. R₂ va entre la salida y la referencia de 0 V. Si intercambias las resistencias, cambia la fracción de tensión del punto intermedio.</p>
+          </details>
+          <details>
+            <summary>¿Por qué varias parejas pueden dar la misma salida?</summary>
+            <p>Multiplicar ambas resistencias por el mismo factor conserva la relación R₂ / (R₁ + R₂). Aumentar ambas reduce la corriente en vacío y aumenta la resistencia de salida, por lo que la carga puede alterar más la tensión.</p>
+          </details>
+          <details>
+            <summary>¿Puedo alimentar un circuito con un divisor?</summary>
+            <p>El divisor tiene una resistencia de salida. Un circuito que consume corriente cambia la tensión del punto intermedio. Para una entrada de medición importa su impedancia. Una alimentación estable suele requerir un regulador o una etapa de aislamiento.</p>
+          </details>
+          <details>
+            <summary>¿La serie E determina la tolerancia de cada resistencia?</summary>
+            <p>La serie identifica los valores nominales disponibles. Para saber la tolerancia de un componente concreto, consulta su hoja de datos o marcado y selecciónala por separado en la calculadora.</p>
+          </details>
+          <details>
+            <summary>¿Qué ocurre con la tensión si la entrada es negativa?</summary>
+            <p>La salida conserva el signo de la entrada y la misma fracción de su magnitud. La potencia disipada en las resistencias es positiva. Para diseñar una pareja, la tensión objetivo debe tener la misma polaridad y una magnitud menor.</p>
+          </details>
+        </section>
+      </article>
+    </div>
+    <section class="container related-tools" aria-labelledby="related-tools-title">
+      <h2 id="related-tools-title">Herramientas relacionadas</h2>
+      <ul>
+        <li><a href="/herramientas/frecuencia-corte-filtro-rc/">Frecuencia de corte de un filtro RC</a></li>
+        <li><a href="/herramientas/conversor-db-dbm-dbw/">Conversor de dB, dBm y dBW</a></li>
+      </ul>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span>Herramientas de ingeniería</a>
+      <nav aria-label="Información del sitio">
+        <a href="/aviso-legal/">Aviso legal</a>
+        <a href="/privacidad/">Política de privacidad</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

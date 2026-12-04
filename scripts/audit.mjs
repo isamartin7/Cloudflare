@@ -112,6 +112,11 @@ function checkAddresses(source, file, config) {
 function inspectHtml(file, config) {
   const markup = read(file);
   const tags = elements(markup);
+  const isErrorPage = basename(file) === '404.html';
+  const noindex = tags.some(({ name, attrs }) => name === 'meta' &&
+    attrs.name?.toLowerCase() === 'robots' &&
+    attrs.content?.toLowerCase().split(/[\s,]+/).includes('noindex'));
+  const indexable = !isErrorPage && !noindex;
   const title = tags.filter(({ name }) => name === 'title');
   const description = tags.filter(({ name, attrs }) =>
     name === 'meta' && attrs.name?.toLowerCase() === 'description');
@@ -121,7 +126,7 @@ function inspectHtml(file, config) {
   const alternates = tags.filter(({ name, attrs }) =>
     name === 'link' && attrs.rel === 'alternate' && attrs.hreflang);
   const ids = new Set(tags.map(({ attrs }) => attrs.id).filter(Boolean));
-  const hreflang = alternateMap(alternates, file);
+  const hreflang = indexable || alternates.length ? alternateMap(alternates, file) : new Map();
   const titleText = decodeEntities(title[0]?.body ?? '').trim();
   const descriptionText = description[0]?.attrs.content?.trim();
 
@@ -132,6 +137,11 @@ function inspectHtml(file, config) {
   if (html.length !== 1 || !['es', 'en'].includes(lang)) report(file, 'expected HTML lang es or en');
   if (tags.filter(({ name }) => name === 'h1').length !== 1) report(file, 'expected one h1');
   if (canonical.length !== 1 || !canonical[0].attrs.href) report(file, 'expected one canonical URL');
+  if (isErrorPage && !noindex) report(file, 'expected robots noindex on the 404 page');
+  if (tags.some(({ attrs }) => Object.hasOwn(attrs, 'hreflang') &&
+      (isErrorPage || is404Url(attrs.href, config)))) {
+    report(file, '404 pages cannot use or appear in hreflang links');
+  }
 
   // A JSON-LD vocabulary identifier does not initiate a network request.
   let addressSource = markup;
@@ -158,7 +168,9 @@ function inspectHtml(file, config) {
   }
   checkAddresses(withoutNamespaces(addressSource), file, config);
 
-  return { file, tags, lang, href: canonical[0]?.attrs.href, titleText, descriptionText, ids, hreflang };
+  return {
+    file, tags, lang, href: canonical[0]?.attrs.href, titleText, descriptionText, ids, hreflang, indexable,
+  };
 }
 
 function alternateMap(tags, file) {
@@ -192,23 +204,31 @@ function originPath(value, config) {
   return url.pathname;
 }
 
+function is404Url(value, config) {
+  const url = typeof value === 'string' ? URL.parse(value, config.base) : null;
+  return url?.origin === config.base.origin &&
+    /(?:^|\/)404(?:\.html)?\/?$/i.test(decodePercent(url.pathname));
+}
+
 function checkPages(pages, paths, config) {
   const titles = new Set();
   const descriptions = new Set();
   const byHref = new Map(pages.map((page) => [page.href, page]));
   for (const page of pages) {
-    const { file, lang, href, hreflang, titleText, descriptionText } = page;
+    const { file, lang, href, hreflang, titleText, descriptionText, indexable } = page;
     if (paths.get(originPath(href, config)) !== file) report(file, 'canonical must identify this page');
     if (titles.has(titleText)) report(file, 'duplicate title');
     if (descriptions.has(descriptionText)) report(file, 'duplicate meta description');
     titles.add(titleText);
     descriptions.add(descriptionText);
+    if (!indexable && !hreflang.size) continue;
     if (hreflang.get(lang) !== href || hreflang.get('x-default') !== hreflang.get('es')) {
       report(file, 'hreflang must include the current canonical URL and Spanish x-default');
     }
     for (const otherLang of ['es', 'en']) {
       const other = byHref.get(hreflang.get(otherLang));
-      if (other?.lang !== otherLang || languages.some((key) => other.hreflang.get(key) !== hreflang.get(key))) {
+      if (other?.lang !== otherLang || other.indexable !== indexable ||
+          languages.some((key) => other.hreflang.get(key) !== hreflang.get(key))) {
         report(file, 'hreflang pair must be reciprocal and match page languages');
       }
     }
@@ -300,7 +320,7 @@ function checkReferences(references, paths, pagesByFile, config) {
         continue;
       }
       const destination = pagesByFile.get(target);
-      if (destination && url.hash && !destination.ids.has(decodeFragment(url.hash))) {
+      if (destination && url.hash && !destination.ids.has(decodePercent(url.hash.slice(1)))) {
         report(file, `missing fragment target in reference ${index + 1}`);
       }
       if (!navigation && !destination && target !== file) assets.add(target);
@@ -309,9 +329,9 @@ function checkReferences(references, paths, pagesByFile, config) {
   return dependencies;
 }
 
-function decodeFragment(hash) {
+function decodePercent(value) {
   try {
-    return decodeURIComponent(hash.slice(1));
+    return decodeURIComponent(value);
   } catch {
     return null;
   }
@@ -324,18 +344,26 @@ function checkSitemap(pagesByHref, config) {
       !/\bxmlns:xhtml=["']http:\/\/www\.w3\.org\/1999\/xhtml["']/i.test(sitemap) || !/<\/urlset>\s*$/.test(sitemap)) {
     report(file, 'expected sitemap and XHTML namespaces on urlset');
   }
+  const isAlternate = ({ name, attrs }) => name === 'xhtml:link' && attrs.rel === 'alternate';
+  const sitemapAlternates = elements(sitemap).filter(isAlternate);
+  if (sitemapAlternates.some(({ attrs }) => is404Url(attrs.href, config))) {
+    report(file, '404 URL in sitemap hreflang links');
+  }
   const found = new Set();
   let locationsInEntries = 0;
+  let alternatesInEntries = 0;
   for (const [, entry] of sitemap.matchAll(/<url\s*>([\s\S]*?)<\/url>/g)) {
     const locations = [...entry.matchAll(/<loc>\s*([^<>]+?)\s*<\/loc>/g)];
     locationsInEntries += locations.length;
     const href = decodeEntities(locations[0]?.[1] ?? '');
     const page = pagesByHref.get(href);
-    if (locations.length !== 1 || !page || !originPath(href, config) || found.has(href)) {
-      report(file, 'duplicate or nonexistent canonical page in sitemap');
+    if (is404Url(href, config)) report(file, '404 URL in sitemap locations');
+    if (locations.length !== 1 || !page?.indexable || !originPath(href, config) || found.has(href)) {
+      report(file, 'duplicate, nonexistent or non-indexable canonical page in sitemap');
     }
     found.add(href);
-    const links = elements(entry).filter(({ name, attrs }) => name === 'xhtml:link' && attrs.rel === 'alternate');
+    const links = elements(entry).filter(isAlternate);
+    alternatesInEntries += links.length;
     const alternate = alternateMap(links, file);
     if (page && languages.some((lang) => page.hreflang.get(lang) !== alternate.get(lang))) {
       report(file, `sitemap alternates disagree with ${page.file.slice(publicRoot.length)}`);
@@ -344,8 +372,9 @@ function checkSitemap(pagesByHref, config) {
   if ([...sitemap.matchAll(/<loc\b/g)].length !== locationsInEntries) {
     report(file, 'invalid or misplaced loc element');
   }
+  if (sitemapAlternates.length !== alternatesInEntries) report(file, 'misplaced sitemap alternate');
   for (const [href, page] of pagesByHref) {
-    if (!found.has(href)) report(page.file, 'missing canonical URL in sitemap');
+    if (page.indexable && !found.has(href)) report(page.file, 'missing canonical URL in sitemap');
   }
 
   const robotsFile = join(publicRoot, 'robots.txt');
@@ -400,7 +429,9 @@ function audit() {
   const config = readConfig();
   const files = listFiles(publicRoot);
   const paths = new Map(files.flatMap((file) => fileRoutes(file).map((path) => [path, file])));
-  const pages = files.filter((file) => file.endsWith('.html')).map((file) => inspectHtml(file, config));
+  const pages = files
+    .filter((file) => file.endsWith('.html') && !/^(?:google.*|yandex_[a-z\d]+)\.html$/i.test(basename(file)))
+    .map((file) => inspectHtml(file, config));
   const pagesByFile = new Map(pages.map((page) => [page.file, page]));
   const pagesByHref = checkPages(pages, paths, config);
   const references = inspectAssets(files, pagesByFile, config);

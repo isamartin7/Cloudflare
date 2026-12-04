@@ -13,6 +13,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://herramientas-ingenieria.t001s.workers.dev/" />
   </url>
   <url>
+    <loc>https://herramientas-ingenieria.t001s.workers.dev/herramientas/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://herramientas-ingenieria.t001s.workers.dev/herramientas/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://herramientas-ingenieria.t001s.workers.dev/en/tools/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://herramientas-ingenieria.t001s.workers.dev/herramientas/" />
+  </url>
+  <url>
+    <loc>https://herramientas-ingenieria.t001s.workers.dev/en/tools/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://herramientas-ingenieria.t001s.workers.dev/herramientas/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://herramientas-ingenieria.t001s.workers.dev/en/tools/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://herramientas-ingenieria.t001s.workers.dev/herramientas/" />
+  </url>
+  <url>
     <loc>https://herramientas-ingenieria.t001s.workers.dev/herramientas/conversor-db-dbm-dbw/</loc>
     <xhtml:link rel="alternate" hreflang="es" href="https://herramientas-ingenieria.t001s.workers.dev/herramientas/conversor-db-dbm-dbw/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://herramientas-ingenieria.t001s.workers.dev/en/tools/conversor-db-dbm-dbw/" />
@@ -23,6 +35,42 @@
     <xhtml:link rel="alternate" hreflang="es" href="https://herramientas-ingenieria.t001s.workers.dev/herramientas/conversor-db-dbm-dbw/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://herramientas-ingenieria.t001s.workers.dev/en/tools/conversor-db-dbm-dbw/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://herramientas-ingenieria.t001s.workers.dev/herramientas/conversor-db-dbm-dbw/" />
+  </url>
+  <url>
+    <loc>https://herramientas-ingenieria.t001s.workers.dev/herramientas/presupuesto-enlace-rf/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://herramientas-ingenieria.t001s.workers.dev/herramientas/presupuesto-enlace-rf/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://herramientas-ingenieria.t001s.workers.dev/en/tools/rf-link-budget-calculator/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://herramientas-ingenieria.t001s.workers.dev/herramientas/presupuesto-enlace-rf/" />
+  </url>
+  <url>
+    <loc>https://herramientas-ingenieria.t001s.workers.dev/en/tools/rf-link-budget-calculator/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://herramientas-ingenieria.t001s.workers.dev/herramientas/presupuesto-enlace-rf/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://herramientas-ingenieria.t001s.workers.dev/en/tools/rf-link-budget-calculator/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://herramientas-ingenieria.t001s.workers.dev/herramientas/presupuesto-enlace-rf/" />
+  </url>
+  <url>
+    <loc>https://herramientas-ingenieria.t001s.workers.dev/herramientas/frecuencia-corte-filtro-rc/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://herramientas-ingenieria.t001s.workers.dev/herramientas/frecuencia-corte-filtro-rc/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://herramientas-ingenieria.t001s.workers.dev/en/tools/rc-filter-cutoff-calculator/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://herramientas-ingenieria.t001s.workers.dev/herramientas/frecuencia-corte-filtro-rc/" />
+  </url>
+  <url>
+    <loc>https://herramientas-ingenieria.t001s.workers.dev/en/tools/rc-filter-cutoff-calculator/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://herramientas-ingenieria.t001s.workers.dev/herramientas/frecuencia-corte-filtro-rc/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://herramientas-ingenieria.t001s.workers.dev/en/tools/rc-filter-cutoff-calculator/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://herramientas-ingenieria.t001s.workers.dev/herramientas/frecuencia-corte-filtro-rc/" />
+  </url>
+  <url>
+    <loc>https://herramientas-ingenieria.t001s.workers.dev/herramientas/divisor-tension-series-e/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://herramientas-ingenieria.t001s.workers.dev/herramientas/divisor-tension-series-e/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://herramientas-ingenieria.t001s.workers.dev/en/tools/voltage-divider-e-series-calculator/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://herramientas-ingenieria.t001s.workers.dev/herramientas/divisor-tension-series-e/" />
+  </url>
+  <url>
+    <loc>https://herramientas-ingenieria.t001s.workers.dev/en/tools/voltage-divider-e-series-calculator/</loc>
+    <xhtml:link rel="alternate" hreflang="es" href="https://herramientas-ingenieria.t001s.workers.dev/herramientas/divisor-tension-series-e/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://herramientas-ingenieria.t001s.workers.dev/en/tools/voltage-divider-e-series-calculator/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://herramientas-ingenieria.t001s.workers.dev/herramientas/divisor-tension-series-e/" />
   </url>
   <url>
     <loc>https://herramientas-ingenieria.t001s.workers.dev/aviso-legal/</loc>

@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>RC filter cutoff calculator | Engineering tools</title>
+  <meta name="description" content="Find the cutoff frequency or component value for a low-pass or high-pass RC filter. Check its time constant, attenuation and phase.">
+  <link rel="canonical" href="https://herramientas-ingenieria.t001s.workers.dev/en/tools/rc-filter-cutoff-calculator/">
+  <link rel="alternate" hreflang="es" href="https://herramientas-ingenieria.t001s.workers.dev/herramientas/frecuencia-corte-filtro-rc/">
+  <link rel="alternate" hreflang="en" href="https://herramientas-ingenieria.t001s.workers.dev/en/tools/rc-filter-cutoff-calculator/">
+  <link rel="alternate" hreflang="x-default" href="https://herramientas-ingenieria.t001s.workers.dev/herramientas/frecuencia-corte-filtro-rc/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="RC filter cutoff calculator | Engineering tools">
+  <meta property="og:description" content="Find the cutoff frequency or component value for a low-pass or high-pass RC filter. Check its time constant, attenuation and phase.">
+  <meta property="og:url" content="https://herramientas-ingenieria.t001s.workers.dev/en/tools/rc-filter-cutoff-calculator/">
+  <meta property="og:image" content="https://herramientas-ingenieria.t001s.workers.dev/assets/img/v1/rc-filter-social.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ideal low-pass and high-pass RC frequency response curves">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="RC filter cutoff calculator | Engineering tools">
+  <meta name="twitter:description" content="Find the cutoff frequency or component value for a low-pass or high-pass RC filter. Check its time constant, attenuation and phase.">
+  <meta name="twitter:image" content="https://herramientas-ingenieria.t001s.workers.dev/assets/img/v1/rc-filter-social.png">
+  <meta name="twitter:image:alt" content="Ideal low-pass and high-pass RC frequency response curves">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/v1/site.css">
+  <link rel="stylesheet" href="/assets/css/v1/tools.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "RC filter cutoff calculator",
+      "description": "Find the cutoff frequency or component value for a low-pass or high-pass RC filter. Check its time constant, attenuation and phase.",
+      "url": "https://herramientas-ingenieria.t001s.workers.dev/en/tools/rc-filter-cutoff-calculator/",
+      "inLanguage": "en",
+      "image": "https://herramientas-ingenieria.t001s.workers.dev/assets/img/v1/rc-filter-social.png",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "offers": {
+        "@type": "Offer",
+        "price": 0,
+        "priceCurrency": "EUR"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "url": "https://herramientas-ingenieria.t001s.workers.dev/en/tools/rc-filter-cutoff-calculator/",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What does the −3 dB corner mean?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At the corner, the output voltage amplitude is 1/√2 of its passband value. The exact level is about −3.0103 dB. Squaring the amplitude ratio gives one-half power for the same impedance."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does doubling R or C change the corner?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Doubling either component while keeping the other fixed halves the corner frequency and doubles the time constant."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does my measured corner differ from the calculated value?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Check component tolerances and how the circuit is driven and measured. Generator output resistance and probe or amplifier input impedance can all change the effective RC time constant."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What phase does a high-pass RC filter have at DC?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At DC the ideal output is zero, its gain is −∞ dB and phase is undefined. The phase approaches +90° as positive frequency tends to zero."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the low-pass attenuation a decade above cutoff?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "At f/fc = 10, the magnitude is 1/√101. That gives a gain of −20.0432 dB, or 20.0432 dB of attenuation. Far into the stopband, the slope approaches −20 dB per decade."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <script type="module" src="/assets/js/v1/rc-filter-ui.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/en/"><span class="brand-mark" aria-hidden="true"></span>Engineering tools</a>
+      <nav class="site-nav">
+        <a class="nav-tool" href="/en/tools/">Tools</a>
+        <a class="language-link" id="language-link" href="/herramientas/frecuencia-corte-filtro-rc/" lang="es" hreflang="es">Español</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="tool-intro">
+      <div class="container">
+        <h1>RC filter cutoff calculator</h1>
+        <p>Find the corner frequency of a passive RC filter, size a resistor or capacitor, and check its gain and phase at a frequency of interest.</p>
+      </div>
+    </div>
+    <div class="container tool-content">
+      <section id="calculator" class="engineering-tool" data-engineering-tool aria-labelledby="calc-title">
+        <div class="split-calculator">
+          <div class="calculator-panel">
+            <div class="calculator-fields">
+              <h2 id="calc-title">Filter design</h2>
+              <div class="controls">
+                <div class="field">
+                  <label for="rc-mode">Solve for</label>
+                  <select id="rc-mode" data-mode>
+                    <option value="cutoff" selected>Cutoff frequency</option>
+                    <option value="resistance">Resistance</option>
+                    <option value="capacitance">Capacitance</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="rc-topology">Filter type</label>
+                  <select id="rc-topology" data-field="topology">
+                    <option value="low-pass" selected>Low-pass</option>
+                    <option value="high-pass">High-pass</option>
+                  </select>
+                </div>
+                <div class="field" data-for="cutoff capacitance">
+                  <label for="rc-resistance">Resistance R</label>
+                  <input id="rc-resistance" data-field="resistance" type="text" inputmode="text" autocomplete="off" spellcheck="false" value="10">
+                </div>
+                <div class="field" data-for="cutoff capacitance">
+                  <label for="rc-resistance-unit">Resistance unit</label>
+                  <select id="rc-resistance-unit" data-field="resistanceUnit">
+                    <option value="ohm">Ω</option>
+                    <option value="kohm" selected>kΩ</option>
+                    <option value="Mohm">MΩ</option>
+                  </select>
+                </div>
+                <div class="field" data-for="cutoff resistance">
+                  <label for="rc-capacitance">Capacitance C</label>
+                  <input id="rc-capacitance" data-field="capacitance" type="text" inputmode="text" autocomplete="off" spellcheck="false" value="100">
+                </div>
+                <div class="field" data-for="cutoff resistance">
+                  <label for="rc-capacitance-unit">Capacitance unit</label>
+                  <select id="rc-capacitance-unit" data-field="capacitanceUnit">
+                    <option value="pF">pF</option>
+                    <option value="nF" selected>nF</option>
+                    <option value="uF">µF</option>
+                    <option value="mF">mF</option>
+                    <option value="F">F</option>
+                  </select>
+                </div>
+                <div class="field" data-for="capacitance resistance" hidden>
+                  <label for="rc-cutoff">Target cutoff</label>
+                  <input id="rc-cutoff" data-field="cutoff" type="text" inputmode="text" autocomplete="off" spellcheck="false" value="1">
+                </div>
+                <div class="field" data-for="capacitance resistance" hidden>
+                  <label for="rc-cutoff-unit">Cutoff unit</label>
+                  <select id="rc-cutoff-unit" data-field="cutoffUnit">
+                    <option value="Hz">Hz</option>
+                    <option value="kHz" selected>kHz</option>
+                    <option value="MHz">MHz</option>
+                    <option value="GHz">GHz</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="rc-frequency">Test frequency (optional)</label>
+                  <input id="rc-frequency" data-field="frequency" type="text" inputmode="text" autocomplete="off" spellcheck="false" value="159.154943">
+                </div>
+                <div class="field">
+                  <label for="rc-frequency-unit">Test frequency unit</label>
+                  <select id="rc-frequency-unit" data-field="frequencyUnit">
+                    <option value="Hz" selected>Hz</option>
+                    <option value="kHz">kHz</option>
+                    <option value="MHz">MHz</option>
+                    <option value="GHz">GHz</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="rc-precision">Significant figures</label>
+                  <select id="rc-precision" data-precision>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6" selected>6</option>
+                    <option value="7">7</option>
+                    <option value="8">8</option>
+                    <option value="9">9</option>
+                    <option value="10">10</option>
+                  </select>
+                </div>
+              </div>
+              <p class="field-hint">Use a decimal point, a decimal comma or scientific notation. Leave the test frequency blank when you only need the component value or cutoff.</p>
+              <p class="field-error" data-error hidden></p>
+            </div>
+            <div class="calculator-result">
+              <h3 id="rc-result-label">Results</h3>
+              <div data-result role="region" aria-labelledby="rc-result-label">
+                <dl class="result-metrics">
+                  <div><dt>Cutoff frequency</dt><dd>159.155 Hz</dd></div>
+                  <div><dt>Time constant</dt><dd>1 ms</dd></div>
+                  <div><dt>Voltage gain</dt><dd>−3.0103 dB</dd></div>
+                  <div><dt>Phase</dt><dd>−45 °</dd></div>
+                </dl>
+              </div>
+              <span class="visually-hidden" data-announcement role="status" aria-atomic="true"></span>
+              <div class="result-actions">
+                <button type="button" class="button button-primary" data-copy>Copy results</button>
+                <button type="button" class="button button-secondary" data-share>Copy link</button>
+              </div>
+              <p class="tool-status" data-feedback role="status"></p>
+              <div class="share-fallback" data-fallback hidden>
+                <label for="rc-copy-text">Text to copy</label>
+                <textarea id="rc-copy-text" rows="3" data-copy-text readonly spellcheck="false"></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="examples">
+          <span>Try an example</span>
+          <button type="button" data-example="first">159 Hz low-pass</button>
+          <button type="button" data-example="second">1 kHz high-pass</button>
+        </div>
+        <p class="disclaimer">These results describe an ideal circuit. Check the actual design and measurements before relying on them. Keep this tool out of critical, safety-related or clinical decisions.</p>
+        <noscript><p class="disclaimer">Enable JavaScript to run the calculator. The equations and worked examples are available below.</p></noscript>
+      </section>
+
+      <article class="technical" aria-labelledby="technical-title">
+        <h2 id="technical-title">First-order RC filter response</h2>
+        <section>
+          <h3>The output node sets the filter type</h3>
+          <p>Measure across the capacitor for a low-pass response. At low frequencies its impedance is high and most of the input appears across it. Measure across the resistor for a high-pass response, where the capacitor blocks DC and increasingly passes AC as frequency rises.</p>
+        </section>
+        <section>
+          <h3>Corner frequency and voltage response</h3>
+          <p>Convert R to ohms, C to farads and f to hertz before using the equations. Let x = f/f<sub>c</sub>. The magnitude ratio compares the output voltage with the input voltage. Evaluate the arctangent in degrees.</p>
+          <ul class="equations">
+            <li>τ = RC; f<sub>c</sub> = 1/(2πRC)</li>
+            <li>C = 1/(2πRf<sub>c</sub>); R = 1/(2πCf<sub>c</sub>)</li>
+            <li>Low-pass. |H| = 1/√(1 + x²), φ = −arctan(x)</li>
+            <li>High-pass. |H| = x/√(1 + x²), φ = 90° − arctan(x), f &gt; 0</li>
+            <li>Voltage gain. 20 log<sub>10</sub>(|H|) dB</li>
+          </ul>
+          <p>Transfer and phase equations are derived from Analog Devices, <cite>Basic Linear Design</cite>, chapter 8, figure 8.66 and equations 8-21 and 8-23. NIST SP 811, section 8.7, gives the decibel convention for amplitude ratios.</p>
+        </section>
+        <section>
+          <h3>Source and load effects</h3>
+          <p>The calculator assumes an ideal voltage source and an unloaded output. A generator’s output impedance and the input impedance of a probe or following stage change the resistance seen by the capacitor and can shift the corner. Component tolerances and stray capacitance matter too. A negative voltage gain in dB indicates attenuation.</p>
+        </section>
+        <section>
+          <h3>Worked examples</h3>
+          <div class="worked-examples">
+            <div>
+              <h4>Find the corner of a 10 kΩ and 100 nF low-pass</h4>
+              <p>The time constant is (10 000 Ω)(100 nF) = <strong>1 ms</strong>. Divide 1 by 2π times 1 ms to get <strong>159.15 Hz</strong>. At this corner the output is 1/√2 of the input amplitude, with a gain of −3.0103 dB and a phase of −45°.</p>
+            </div>
+            <div>
+              <h4>Size the capacitor for a 1 kHz high-pass</h4>
+              <p>With R fixed at 1 kΩ, calculate C = 1/(2π × 1000 Hz × 1000 Ω) ≈ <strong>159.155 nF</strong>. At 100 Hz the normalized frequency is 0.1. The magnitude is 0.1/√1.01, giving −20.0432 dB and approximately +84.29°.</p>
+            </div>
+          </div>
+        </section>
+        <section class="faq">
+          <h3>Frequently asked questions</h3>
+          <details>
+            <summary>What does the −3 dB corner mean?</summary>
+            <p>At the corner, the output voltage amplitude is 1/√2 of its passband value. The exact level is about −3.0103 dB. Squaring the amplitude ratio gives one-half power for the same impedance.</p>
+          </details>
+          <details>
+            <summary>How does doubling R or C change the corner?</summary>
+            <p>Doubling either component while keeping the other fixed halves the corner frequency and doubles the time constant.</p>
+          </details>
+          <details>
+            <summary>Why does my measured corner differ from the calculated value?</summary>
+            <p>Check component tolerances and how the circuit is driven and measured. Generator output resistance and probe or amplifier input impedance can all change the effective RC time constant.</p>
+          </details>
+          <details>
+            <summary>What phase does a high-pass RC filter have at DC?</summary>
+            <p>At DC the ideal output is zero, its gain is −∞ dB and phase is undefined. The phase approaches +90° as positive frequency tends to zero.</p>
+          </details>
+          <details>
+            <summary>What is the low-pass attenuation a decade above cutoff?</summary>
+            <p>At f/fc = 10, the magnitude is 1/√101. That gives a gain of −20.0432 dB, or 20.0432 dB of attenuation. Far into the stopband, the slope approaches −20 dB per decade.</p>
+          </details>
+        </section>
+      </article>
+    </div>
+    <section class="container related-tools" aria-labelledby="related-tools-title">
+      <h2 id="related-tools-title">Related tools</h2>
+      <ul>
+        <li><a href="/en/tools/voltage-divider-e-series-calculator/">Voltage divider with E-series resistors</a></li>
+        <li><a href="/en/tools/rf-link-budget-calculator/">RF link budget calculator</a></li>
+      </ul>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="/en/"><span class="brand-mark" aria-hidden="true"></span>Engineering tools</a>
+      <nav aria-label="Site information">
+        <a href="/en/legal-notice/">Legal notice</a>
+        <a href="/en/privacy/">Privacy policy</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

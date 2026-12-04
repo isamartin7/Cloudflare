@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Voltage divider calculator with E-series resistors | Engineering tools</title>
+  <meta name="description" content="Find divider output voltage, pick E12, E24 or E96 resistor pairs, and see how loading and tolerances move the result.">
+  <link rel="canonical" href="https://herramientas-ingenieria.t001s.workers.dev/en/tools/voltage-divider-e-series-calculator/">
+  <link rel="alternate" hreflang="es" href="https://herramientas-ingenieria.t001s.workers.dev/herramientas/divisor-tension-series-e/">
+  <link rel="alternate" hreflang="en" href="https://herramientas-ingenieria.t001s.workers.dev/en/tools/voltage-divider-e-series-calculator/">
+  <link rel="alternate" hreflang="x-default" href="https://herramientas-ingenieria.t001s.workers.dev/herramientas/divisor-tension-series-e/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:title" content="Voltage divider calculator with E-series resistors | Engineering tools">
+  <meta property="og:description" content="Find divider output voltage, pick E12, E24 or E96 resistor pairs, and see how loading and tolerances move the result.">
+  <meta property="og:url" content="https://herramientas-ingenieria.t001s.workers.dev/en/tools/voltage-divider-e-series-calculator/">
+  <meta property="og:image" content="https://herramientas-ingenieria.t001s.workers.dev/assets/img/v1/voltage-divider.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Schematic of two series resistors with the output at their junction">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Voltage divider calculator with E-series resistors | Engineering tools">
+  <meta name="twitter:description" content="Find divider output voltage, pick E12, E24 or E96 resistor pairs, and see how loading and tolerances move the result.">
+  <meta name="twitter:image" content="https://herramientas-ingenieria.t001s.workers.dev/assets/img/v1/voltage-divider.png">
+  <meta name="twitter:image:alt" content="Schematic of two series resistors with the output at their junction">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/v1/site.css">
+  <link rel="stylesheet" href="/assets/css/v1/tools.css">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "name": "Voltage divider calculator with E-series resistors",
+      "description": "Find divider output voltage, pick E12, E24 or E96 resistor pairs, and see how loading and tolerances move the result.",
+      "url": "https://herramientas-ingenieria.t001s.workers.dev/en/tools/voltage-divider-e-series-calculator/",
+      "inLanguage": "en",
+      "image": "https://herramientas-ingenieria.t001s.workers.dev/assets/img/v1/voltage-divider.png",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Web",
+      "offers": {
+        "@type": "Offer",
+        "price": 0,
+        "priceCurrency": "EUR"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "url": "https://herramientas-ingenieria.t001s.workers.dev/en/tools/voltage-divider-e-series-calculator/",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Which resistor is R₁?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "R₁ is the upper resistor from the supply to the tap. R₂ connects the tap to the 0 V reference. Swapping them changes the fraction of the supply voltage you see at the tap."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why can different resistor pairs give the same voltage?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Scaling both resistances by the same factor leaves their ratio unchanged. Larger resistors draw less unloaded current but have a higher output resistance, so the load can pull the voltage down further."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can a voltage divider power a circuit?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A divider has a nonzero output resistance, so a circuit that draws current changes the tap voltage. For sensing, check the input impedance. A regulated supply or a buffer is usually needed when the voltage must stay steady."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does choosing an E-series set the resistor tolerance?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The E-series specifies preferred nominal values. The tolerance of any part depends on its rating, so use its datasheet or markings to set the tolerance separately."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if my input voltage is negative?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The divider scales the input while keeping its polarity. The resistors still dissipate positive power. In design mode, choose a target of the same polarity and smaller magnitude than the input."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <script type="module" src="/assets/js/v1/divider-ui.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="/en/"><span class="brand-mark" aria-hidden="true"></span>Engineering tools</a>
+      <nav class="site-nav">
+        <a class="nav-tool" href="/en/tools/">Tools</a>
+        <a class="language-link" id="language-link" href="/herramientas/divisor-tension-series-e/" lang="es" hreflang="es">Español</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" tabindex="-1">
+    <div class="tool-intro">
+      <div class="container">
+        <h1>Voltage divider calculator with E-series resistors</h1>
+        <p>Find the tap voltage, choose stock resistor values, and see how the circuit you connect affects the output.</p>
+      </div>
+    </div>
+    <div class="container tool-content">
+      <section class="engineering-tool" data-engineering-tool aria-labelledby="calc-title">
+        <div class="calculator-panel">
+          <div class="calculator-fields">
+            <h2 id="calc-title">Set up the divider</h2>
+            <div class="controls">
+              <div class="field">
+                <label for="divider-mode">Mode</label>
+                <select id="divider-mode" data-mode><option value="basic" selected>Unloaded output</option><option value="design">E-series design</option><option value="loaded">Loaded output</option></select>
+              </div>
+              <div class="field">
+                <label for="divider-precision">Significant figures</label>
+                <select id="divider-precision" data-precision><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6" selected>6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option></select>
+              </div>
+              <div class="field">
+                <label for="vin">Input voltage (V)</label>
+                <input id="vin" data-field="vin" type="text" inputmode="text" autocomplete="off" spellcheck="false" value="5" aria-describedby="divider-hint">
+              </div>
+              <div class="field">
+                <label for="tolerance">R₁ and R₂ tolerance</label>
+                <select id="tolerance" data-field="tolerance"><option value="0" selected>Nominal values only</option><option value="1">±1 %</option><option value="5">±5 %</option></select>
+              </div>
+              <div class="field" data-for="basic loaded">
+                <label for="r1">Upper resistor R₁</label>
+                <input id="r1" data-field="r1" type="text" inputmode="text" autocomplete="off" spellcheck="false" value="10" aria-describedby="divider-hint">
+              </div>
+              <div class="field" data-for="basic loaded">
+                <label for="r1Unit">Unit for R₁</label>
+                <select id="r1Unit" data-field="r1Unit"><option value="ohm">Ω</option><option value="kohm" selected>kΩ</option><option value="Mohm">MΩ</option></select>
+              </div>
+              <div class="field" data-for="basic loaded">
+                <label for="r2">Lower resistor R₂</label>
+                <input id="r2" data-field="r2" type="text" inputmode="text" autocomplete="off" spellcheck="false" value="10" aria-describedby="divider-hint">
+              </div>
+              <div class="field" data-for="basic loaded">
+                <label for="r2Unit">Unit for R₂</label>
+                <select id="r2Unit" data-field="r2Unit"><option value="ohm">Ω</option><option value="kohm" selected>kΩ</option><option value="Mohm">MΩ</option></select>
+              </div>
+              <div class="field" data-for="loaded" hidden>
+                <label for="load">Load resistor Rₗ</label>
+                <input id="load" data-field="load" type="text" inputmode="text" autocomplete="off" spellcheck="false" value="10" aria-describedby="divider-hint">
+              </div>
+              <div class="field" data-for="loaded" hidden>
+                <label for="loadUnit">Unit for Rₗ</label>
+                <select id="loadUnit" data-field="loadUnit"><option value="ohm">Ω</option><option value="kohm" selected>kΩ</option><option value="Mohm">MΩ</option></select>
+              </div>
+              <div class="field" data-for="design" hidden>
+                <label for="target">Target output (V)</label>
+                <input id="target" data-field="target" type="text" inputmode="text" autocomplete="off" spellcheck="false" value="3.3" aria-describedby="divider-hint">
+              </div>
+              <div class="field" data-for="design" hidden>
+                <label for="series">Resistor series</label>
+                <select id="series" data-field="series"><option value="E12">E12</option><option value="E24" selected>E24</option><option value="E96">E96</option></select>
+              </div>
+              <div class="field" data-for="design" hidden>
+                <label for="minTotal">Minimum total resistance</label>
+                <input id="minTotal" data-field="minTotal" type="text" inputmode="text" autocomplete="off" spellcheck="false" value="" aria-describedby="divider-hint">
+              </div>
+              <div class="field" data-for="design" hidden>
+                <label for="minTotalUnit">Unit for minimum</label>
+                <select id="minTotalUnit" data-field="minTotalUnit"><option value="ohm">Ω</option><option value="kohm" selected>kΩ</option><option value="Mohm">MΩ</option></select>
+              </div>
+              <div class="field" data-for="design" hidden>
+                <label for="maxTotal">Maximum total resistance</label>
+                <input id="maxTotal" data-field="maxTotal" type="text" inputmode="text" autocomplete="off" spellcheck="false" value="" aria-describedby="divider-hint">
+              </div>
+              <div class="field" data-for="design" hidden>
+                <label for="maxTotalUnit">Unit for maximum</label>
+                <select id="maxTotalUnit" data-field="maxTotalUnit"><option value="ohm">Ω</option><option value="kohm" selected>kΩ</option><option value="Mohm">MΩ</option></select>
+              </div>
+              <div class="field" data-for="design" hidden>
+                <label for="maxCurrent">Maximum current</label>
+                <input id="maxCurrent" data-field="maxCurrent" type="text" inputmode="text" autocomplete="off" spellcheck="false" value="" aria-describedby="divider-hint">
+              </div>
+              <div class="field" data-for="design" hidden>
+                <label for="maxCurrentUnit">Current unit</label>
+                <select id="maxCurrentUnit" data-field="maxCurrentUnit"><option value="A">A</option><option value="mA" selected>mA</option><option value="uA">µA</option></select>
+              </div>
+            </div>
+            <p id="divider-hint" class="field-hint">Use a decimal point, a decimal comma or scientific notation. Design limits can be left blank.</p>
+            <p class="field-error" id="tool-input-error" data-error hidden></p>
+          </div>
+          <div class="calculator-result">
+            <h3>Results</h3>
+            <div data-result></div>
+            <p class="visually-hidden" data-announcement role="status" aria-atomic="true"></p>
+            <div class="result-actions">
+              <button type="button" class="button button-primary" data-copy disabled>Copy result</button>
+              <button type="button" class="button button-secondary" data-share disabled>Copy link</button>
+            </div>
+            <p class="tool-status" data-feedback role="status"></p>
+            <div class="share-fallback" data-fallback hidden>
+              <label for="divider-copy-text">Text to copy</label>
+              <textarea id="divider-copy-text" data-copy-text rows="3" readonly spellcheck="false"></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="examples">
+          <span>Load a worked example</span>
+          <button type="button" data-example="first">12 V down to about 3 V</button>
+          <button type="button" data-example="second">Add a 10 kΩ load</button>
+        </div>
+        <p class="disclaimer">This estimate uses an ideal voltage source and linear resistors. Check the measured voltage, component ratings and load current before relying on the divider in a circuit.</p>
+        <noscript><p class="disclaimer">Enable JavaScript to calculate. You can still read the worked examples below.</p></noscript>
+      </section>
+
+      <article class="technical" aria-labelledby="divider-explained">
+        <h2 id="divider-explained">Where the tap voltage comes from</h2>
+        <p>R₁ runs from the supply to the output tap. R₂ connects the tap to the 0 V reference. Any load Rₗ connected across that output sits in parallel with R₂. It reduces the effective lower resistance, pulling the tap voltage closer to 0 V.</p>
+        <section>
+          <h3>Resistive divider equations</h3>
+          <ul class="equations">
+            <li>Unloaded, R<sub>b</sub> = R₂</li>
+            <li>With a load, R<sub>b</sub> = R₂R<sub>L</sub> / (R₂ + R<sub>L</sub>)</li>
+            <li>V<sub>out</sub> = V<sub>in</sub> × R<sub>b</sub> / (R₁ + R<sub>b</sub>)</li>
+            <li>I<sub>in</sub> = V<sub>in</sub> / (R₁ + R<sub>b</sub>)</li>
+            <li>P₁ = I<sub>in</sub>² R₁, P₂ = V<sub>out</sub>² / R₂</li>
+          </ul>
+          <p>The equations follow from Ohm’s law and the series and parallel resistance rules in OpenStax University Physics, Volume 2, section 10.2. The nominal E12, E24 and E96 values come from IEC 60063:2015, Tables 1 and 2, checked against Vishay’s reference table 28372.</p>
+        </section>
+        <section>
+          <h3>How the resistor pairs are ranked</h3>
+          <p>Design mode searches the chosen series from 0.1 Ω to below 10 MΩ per resistor. It ranks the pairs by absolute relative error and breaks ties by choosing the total resistance closest to 10 kΩ. The displayed error is 100 × (Vout / Vtarget − 1). A negative value means the output magnitude is below the target.</p>
+        </section>
+        <section>
+          <h3>What the limits and tolerance mean</h3>
+          <p>The design assumes an ideal source and no load. Current and total resistance limits apply to nominal values. The output interval comes from opposite tolerance extremes for R₁ and R₂ with the supply and any load held fixed. Check the input resistance of the equipment you plan to connect and allow headroom in the resistor power ratings.</p>
+        </section>
+        <section>
+          <h3>Worked examples</h3>
+          <div class="worked-examples">
+            <div><h4>Getting close to 3 V from a 12 V supply</h4><p>A 10 kΩ upper resistor and a 3.3 kΩ lower one give 12 × 3.3 / 13.3 ≈ 2.97744 V. Both carry 12 V / 13.3 kΩ ≈ 0.902 mA. The output is about 0.752% below the 3 V target.</p></div>
+            <div><h4>Loading a divider with a 10 kΩ input</h4><p>Two 10 kΩ resistors across 10 V give an unloaded output of 5 V. Add a 10 kΩ load and the lower leg becomes 5 kΩ. The new output is 10 × 5 / 15 ≈ 3.33333 V.</p></div>
+          </div>
+        </section>
+        <section class="faq">
+          <h3>Voltage divider FAQ</h3>
+          <details>
+            <summary>Which resistor is R₁?</summary>
+            <p>R₁ is the upper resistor from the supply to the tap. R₂ connects the tap to the 0 V reference. Swapping them changes the fraction of the supply voltage you see at the tap.</p>
+          </details>
+          <details>
+            <summary>Why can different resistor pairs give the same voltage?</summary>
+            <p>Scaling both resistances by the same factor leaves their ratio unchanged. Larger resistors draw less unloaded current but have a higher output resistance, so the load can pull the voltage down further.</p>
+          </details>
+          <details>
+            <summary>Can a voltage divider power a circuit?</summary>
+            <p>A divider has a nonzero output resistance, so a circuit that draws current changes the tap voltage. For sensing, check the input impedance. A regulated supply or a buffer is usually needed when the voltage must stay steady.</p>
+          </details>
+          <details>
+            <summary>Does choosing an E-series set the resistor tolerance?</summary>
+            <p>The E-series specifies preferred nominal values. The tolerance of any part depends on its rating, so use its datasheet or markings to set the tolerance separately.</p>
+          </details>
+          <details>
+            <summary>What if my input voltage is negative?</summary>
+            <p>The divider scales the input while keeping its polarity. The resistors still dissipate positive power. In design mode, choose a target of the same polarity and smaller magnitude than the input.</p>
+          </details>
+        </section>
+      </article>
+    </div>
+    <section class="container related-tools" aria-labelledby="related-tools-title">
+      <h2 id="related-tools-title">Related tools</h2>
+      <ul>
+        <li><a href="/en/tools/rc-filter-cutoff-calculator/">RC filter cutoff calculator</a></li>
+        <li><a href="/en/tools/conversor-db-dbm-dbw/">dB, dBm and dBW converter</a></li>
+      </ul>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand" href="/en/"><span class="brand-mark" aria-hidden="true"></span>Engineering tools</a>
+      <nav aria-label="Site information">
+        <a href="/en/legal-notice/">Legal notice</a>
+        <a href="/en/privacy/">Privacy policy</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
