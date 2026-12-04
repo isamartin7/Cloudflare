@@ -233,9 +233,9 @@
             <p class="tool-status" data-feedback role="status"></p>
             <div class="share-fallback" data-fallback hidden>
               <label for="rf-copy-text">Texto para copiar</label>
-              <input id="rf-copy-text" data-copy-text type="text" readonly spellcheck="false">
+              <textarea id="rf-copy-text" data-copy-text rows="3" readonly spellcheck="false"></textarea>
             </div>
-            <p class="visually-hidden" data-announcement role="status"></p>
+            <p class="visually-hidden" data-announcement role="status" aria-atomic="true"></p>
           </div>
         </div>
         <div class="examples">
@@ -304,6 +304,7 @@
       <h2 id="related-tools-title">Herramientas relacionadas</h2>
       <ul>
         <li><a href="/herramientas/conversor-db-dbm-dbw/">Conversor de dB, dBm y dBW</a></li>
+        <li><a href="/herramientas/frecuencia-corte-filtro-rc/">Frecuencia de corte de un filtro RC</a></li>
       </ul>
     </section>
   </main>

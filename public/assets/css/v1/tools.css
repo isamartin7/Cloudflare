@@ -8,6 +8,17 @@
 .engineering-tool .engineering-group .controls { margin-block-start: .45rem; }
 
 .engineering-tool .result-actions { margin-block-start: .8rem; }
+.engineering-tool .share-fallback textarea {
+  width: 100%;
+  min-block-size: 4.5rem;
+  padding: .5rem;
+  border: 1px solid var(--field-line);
+  border-radius: .48rem;
+  background: var(--surface);
+  color: var(--text);
+  font: .85rem/1.5 var(--mono);
+  resize: vertical;
+}
 .engineering-tool .result-metrics {
   display: grid;
   gap: .55rem;
